@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { Phase } from '../types/project';
 import { revertProject1 } from '../utils/project';
-import { supabase } from './supabase';
+import api from './api';
 
 interface Project {
   id: string;
