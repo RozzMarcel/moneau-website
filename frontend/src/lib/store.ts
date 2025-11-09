@@ -63,15 +63,12 @@ export const useProjectStore = create<ProjectStore>((set) => ({
   phases: [],
   loadProjects: async () => {
     try {
-      const { data: existingProjects } = await supabase
-        .from('projects')
-        .select('*')
-        .order('created_at');
+      const existingProjects = await api.getProjects();
 
-      if (existingProjects) {
+      if (existingProjects && existingProjects.length > 0) {
         set(state => ({
           projects: state.projects.map(slot => {
-            const dbProject = existingProjects.find(p => p.id === slot.id);
+            const dbProject = existingProjects.find((p: any) => p.id === slot.id);
             return dbProject || slot;
           })
         }));
