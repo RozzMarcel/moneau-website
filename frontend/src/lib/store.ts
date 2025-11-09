@@ -89,20 +89,18 @@ export const useProjectStore = create<ProjectStore>((set) => ({
   })),
   saveProjectToDb: async (project) => {
     try {
-      const { error } = await supabase
-        .from('projects')
-        .upsert({
-          id: project.id,
-          name: project.name,
-          description: project.description,
-          start_date: project.startDate,
-          duration: project.duration,
-          location: project.location,
-          status: project.status,
-          created_by: project.createdBy
-        });
-
-      if (error) throw error;
+      await api.createProject({
+        id: project.id,
+        name: project.name,
+        description: project.description,
+        start_date: project.startDate,
+        startDate: project.startDate,
+        duration: project.duration,
+        location: project.location,
+        status: project.status,
+        created_by: project.createdBy,
+        createdBy: project.createdBy
+      });
     } catch (error) {
       console.error('Error saving project to database:', error);
       throw error;
