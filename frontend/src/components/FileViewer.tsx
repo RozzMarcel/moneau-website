@@ -10,6 +10,15 @@ interface FileViewerProps {
 function FileViewer({ url, type, onClose }: FileViewerProps) {
   const [error, setError] = useState<string | null>(null);
   const [content, setContent] = useState<string | null>(null);
+  
+  // Convert relative URLs to absolute for iframe compatibility
+  const getAbsoluteUrl = (relativeUrl: string) => {
+    if (relativeUrl.startsWith('http://') || relativeUrl.startsWith('https://')) {
+      return relativeUrl;
+    }
+    // Use window.location to create absolute URL
+    return `${window.location.origin}${relativeUrl}`;
+  };
 
   // Ensure URL is valid - accept both relative and absolute URLs
   const isValidUrl = (url: string) => {
