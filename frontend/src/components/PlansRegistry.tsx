@@ -25,15 +25,13 @@ function PlansRegistry({ project }: PlansRegistryProps) {
       setLoading(true);
       setError(null);
 
-      const { data, error: queryError } = await supabase
-        .from('document_registry')
-        .select('id, name, metadata, uploaded_at, storage_path, type')
-        .eq('project_id', project.id)
-        .eq('section', 'plans')
-        .order('uploaded_at', { ascending: false });
-
-      if (queryError) throw queryError;
-      setPlans(data || []);
+      const response = await fetch(`/api/projects/${project.id}/documents`);
+      if (!response.ok) throw new Error('Failed to load documents');
+      
+      const documents = await response.json();
+      // Filter for plans category
+      const planDocuments = documents.filter((doc: any) => doc.category === 'plans');
+      setPlans(planDocuments);
 
     } catch (err) {
       console.error('Error loading plans:', err);
