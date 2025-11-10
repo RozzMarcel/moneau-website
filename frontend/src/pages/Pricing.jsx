@@ -162,12 +162,10 @@ const Pricing = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-bold mb-2" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Maintenance régulière' : 'Regular maintenance'}
+                Regular maintenance
               </h3>
               <p className="text-gray-600">
-                {language === 'fr'
-                  ? 'Entretien et remplacement des filtres inclus dans tous nos plans'
-                  : 'Maintenance and filter replacement included in all our plans'}
+                Maintenance and filter replacement included in all our plans
               </p>
             </div>
             <div className="text-center">
