@@ -1,14 +1,36 @@
 // Supabase has been replaced with local API
 // This file is kept for backward compatibility but uses mock client
 
+const createMockQuery = () => ({
+  select: function() { return this; },
+  insert: function() { return this; },
+  update: function() { return this; },
+  delete: function() { return this; },
+  upsert: function() { return this; },
+  eq: function() { return this; },
+  neq: function() { return this; },
+  gt: function() { return this; },
+  gte: function() { return this; },
+  lt: function() { return this; },
+  lte: function() { return this; },
+  like: function() { return this; },
+  ilike: function() { return this; },
+  is: function() { return this; },
+  in: function() { return this; },
+  contains: function() { return this; },
+  containedBy: function() { return this; },
+  range: function() { return this; },
+  order: function() { return this; },
+  limit: function() { return this; },
+  single: function() { return Promise.resolve({ data: null, error: null }); },
+  then: function(resolve: any) { 
+    resolve({ data: [], error: null });
+    return Promise.resolve({ data: [], error: null });
+  },
+});
+
 const mockSupabaseClient = {
-  from: () => ({
-    select: () => Promise.resolve({ data: [], error: null }),
-    insert: () => Promise.resolve({ data: null, error: null }),
-    update: () => Promise.resolve({ data: null, error: null }),
-    delete: () => Promise.resolve({ data: null, error: null }),
-    upsert: () => Promise.resolve({ data: null, error: null }),
-  }),
+  from: () => createMockQuery(),
   auth: {
     getUser: () => Promise.resolve({ 
       data: { user: { id: 'default-user', email: 'user@example.com' } }, 
