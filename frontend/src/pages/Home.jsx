@@ -133,6 +133,21 @@ const Home = ({ t, language }) => {
               </p>
             </div>
 
+            {/* Waterfall Image - Artistic Display */}
+            <div className="mt-16 mb-12">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
+                <img 
+                  src="https://moneau.info/wp-content/uploads/2023/05/cosmic-timetraveler-ALXBUzVcruQ-unsplash-scaled.jpg"
+                  alt="Pure Water Flow"
+                  className="w-full h-[500px] object-cover"
+                />
+                {/* Subtle gradient overlay for depth */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+                {/* Artistic frame effect */}
+                <div className="absolute inset-0 border-8 border-white/10 rounded-3xl pointer-events-none"></div>
+              </div>
+            </div>
+
             <div className="mt-12 text-center">
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--primary-blue)'}}>
                 A Monaco Standard
