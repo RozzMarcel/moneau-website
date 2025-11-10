@@ -64,16 +64,16 @@ const Navbar = ({ language, setLanguage, t }) => {
         <div className="md:hidden bg-white border-t">
           <div className="px-4 pt-2 pb-4 space-y-2">
             <Link to="/" className="block py-2 text-gray-700 hover:text-primary-blue" onClick={() => setMobileMenuOpen(false)}>
-              {t.nav.home}
+              Home
             </Link>
             <Link to="/products" className="block py-2 text-gray-700 hover:text-primary-blue" onClick={() => setMobileMenuOpen(false)}>
-              {t.nav.products}
+              Products
             </Link>
             <Link to="/pricing" className="block py-2 text-gray-700 hover:text-primary-blue" onClick={() => setMobileMenuOpen(false)}>
-              {t.nav.pricing}
+              Pricing
             </Link>
             <Link to="/contact" className="block py-2 text-gray-700 hover:text-primary-blue" onClick={() => setMobileMenuOpen(false)}>
-              {t.nav.contact}
+              Contact
             </Link>
             <Link 
               to="/quote" 
@@ -81,7 +81,7 @@ const Navbar = ({ language, setLanguage, t }) => {
               style={{backgroundColor: 'var(--primary-blue)'}}
               onClick={() => setMobileMenuOpen(false)}
             >
-              {t.nav.quote}
+              Request Quote
             </Link>
           </div>
         </div>
