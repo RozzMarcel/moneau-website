@@ -63,16 +63,10 @@ function PermitsRegistry({ project }: PermitsRegistryProps) {
     try {
       setError(null);
 
-      const { data: urlData, error: urlError } = await supabase.storage
-        .from('user-uploads')
-        .createSignedUrl(permit.storage_path, 3600); // 1 hour expiry
-
-      if (urlError) throw urlError;
-      if (!urlData?.signedUrl) {
-        throw new Error('Failed to generate preview URL');
-      }
-
-      setPreview({ url: urlData.signedUrl, type: permit.type });
+      // Use the local API download endpoint
+      const downloadUrl = `/api/documents/${permit.id}/download`;
+      
+      setPreview({ url: downloadUrl, type: permit.type || 'application/pdf' });
     } catch (err: any) {
       console.error('Error getting preview URL:', err);
       setError(err.message || 'Failed to load preview');
