@@ -87,7 +87,140 @@ function Admin() {
   }
 
   const renderContent = () => {
-    return null;
+    switch (activeSection) {
+      case 'users':
+        return <UserManagement />;
+      case 'roles':
+        return <RoleManagement />;
+      case 'approvals':
+        return <AdminApproval />;
+      case 'settings':
+        return (
+          <div className="space-y-6">
+            <h3 className="text-lg font-semibold text-white mb-4">System Settings</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-gray-700 rounded-lg p-4">
+                <h4 className="text-white font-medium mb-2">Project Settings</h4>
+                <p className="text-sm text-gray-400 mb-4">Configure default project settings</p>
+                <button className="px-4 py-2 bg-monaco-bronze text-white rounded hover:bg-monaco-bronze-light transition-colors">
+                  Configure
+                </button>
+              </div>
+              <div className="bg-gray-700 rounded-lg p-4">
+                <h4 className="text-white font-medium mb-2">Email Settings</h4>
+                <p className="text-sm text-gray-400 mb-4">Configure email notifications</p>
+                <button className="px-4 py-2 bg-monaco-bronze text-white rounded hover:bg-monaco-bronze-light transition-colors">
+                  Configure
+                </button>
+              </div>
+              <div className="bg-gray-700 rounded-lg p-4">
+                <h4 className="text-white font-medium mb-2">Security Settings</h4>
+                <p className="text-sm text-gray-400 mb-4">Manage authentication and security</p>
+                <button className="px-4 py-2 bg-monaco-bronze text-white rounded hover:bg-monaco-bronze-light transition-colors">
+                  Configure
+                </button>
+              </div>
+              <div className="bg-gray-700 rounded-lg p-4">
+                <h4 className="text-white font-medium mb-2">Integration Settings</h4>
+                <p className="text-sm text-gray-400 mb-4">Configure third-party integrations</p>
+                <button className="px-4 py-2 bg-monaco-bronze text-white rounded hover:bg-monaco-bronze-light transition-colors">
+                  Configure
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      case 'notifications':
+        return (
+          <div className="space-y-6">
+            <h3 className="text-lg font-semibold text-white mb-4">Notification Settings</h3>
+            <div className="space-y-4">
+              <div className="bg-gray-700 rounded-lg p-4 flex items-center justify-between">
+                <div>
+                  <h4 className="text-white font-medium">Email Notifications</h4>
+                  <p className="text-sm text-gray-400">Send email alerts for important events</p>
+                </div>
+                <label className="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" className="sr-only peer" defaultChecked />
+                  <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-monaco-bronze"></div>
+                </label>
+              </div>
+              <div className="bg-gray-700 rounded-lg p-4 flex items-center justify-between">
+                <div>
+                  <h4 className="text-white font-medium">Project Updates</h4>
+                  <p className="text-sm text-gray-400">Notify users about project changes</p>
+                </div>
+                <label className="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" className="sr-only peer" defaultChecked />
+                  <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-monaco-bronze"></div>
+                </label>
+              </div>
+              <div className="bg-gray-700 rounded-lg p-4 flex items-center justify-between">
+                <div>
+                  <h4 className="text-white font-medium">Task Reminders</h4>
+                  <p className="text-sm text-gray-400">Send reminders for upcoming deadlines</p>
+                </div>
+                <label className="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" className="sr-only peer" defaultChecked />
+                  <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-monaco-bronze"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+        );
+      case 'database':
+        return (
+          <div className="space-y-6">
+            <h3 className="text-lg font-semibold text-white mb-4">Database Management</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-gray-700 rounded-lg p-4">
+                <h4 className="text-white font-medium mb-2">Database Backup</h4>
+                <p className="text-sm text-gray-400 mb-4">Create a backup of all project data</p>
+                <button className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors">
+                  Create Backup
+                </button>
+              </div>
+              <div className="bg-gray-700 rounded-lg p-4">
+                <h4 className="text-white font-medium mb-2">Restore Database</h4>
+                <p className="text-sm text-gray-400 mb-4">Restore from a previous backup</p>
+                <button className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors">
+                  Restore
+                </button>
+              </div>
+              <div className="bg-gray-700 rounded-lg p-4">
+                <h4 className="text-white font-medium mb-2">Database Stats</h4>
+                <div className="text-sm text-gray-300 space-y-2 mt-4">
+                  <div className="flex justify-between">
+                    <span>Total Projects:</span>
+                    <span className="font-semibold">16</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Total Users:</span>
+                    <span className="font-semibold">1</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Total Documents:</span>
+                    <span className="font-semibold">0</span>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-gray-700 rounded-lg p-4">
+                <h4 className="text-white font-medium mb-2">Maintenance</h4>
+                <p className="text-sm text-gray-400 mb-4">Run database optimization</p>
+                <button className="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 transition-colors">
+                  Optimize
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      default:
+        return (
+          <div className="text-center text-gray-400 py-12">
+            <p>Select a section to manage</p>
+          </div>
+        );
+    }
   };
 
   return (
