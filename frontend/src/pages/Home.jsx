@@ -314,7 +314,7 @@ const Home = ({ t, language }) => {
                 </svg>
               </div>
               <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Maintained by Our Monaco Team</h3>
-              <p className="text-gray-600">Join Mon Eau and enjoy effortless service. We install, test, and maintain every system locally — keeping your water as pure and efficient as the day it was installed.</p>
+              <p className="text-gray-600">Enjoy effortless, local service. We install, test, and maintain every Mon Eau system — ensuring your water remains as pure and efficient as the day it arrived.</p>
             </div>
           </div>
         </div>
