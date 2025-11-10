@@ -152,7 +152,7 @@ const Home = ({ t, language }) => {
                   Contact Us
                 </Link>
                 <p className="mt-4 text-gray-600">
-                  For installations, service, or partnership inquiries.
+                  for installations, service, or partnership enquiries
                 </p>
               </div>
             </div>
