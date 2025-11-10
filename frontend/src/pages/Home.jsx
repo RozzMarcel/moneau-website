@@ -48,13 +48,14 @@ const Home = ({ t, language }) => {
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         {/* Background Video */}
-        <div className="absolute inset-0 w-full h-full">
+        <div className="absolute inset-0 w-full h-full pointer-events-none">
           <iframe 
             className="absolute top-1/2 left-1/2 w-[177.77777778vh] h-[56.25vw] min-h-full min-w-full -translate-x-1/2 -translate-y-1/2"
-            src="https://www.youtube.com/embed/RLn1ErhxOPo?autoplay=1&mute=1&loop=1&playlist=RLn1ErhxOPo&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1" 
+            src="https://www.youtube.com/embed/RLn1ErhxOPo?autoplay=1&mute=1&loop=1&playlist=RLn1ErhxOPo&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&playsinline=1" 
             title="Water Droplets Background" 
             frameBorder="0" 
-            allow="autoplay; encrypted-media" 
+            allow="autoplay; encrypted-media"
+            style={{pointerEvents: 'none'}}
           />
           {/* Overlay */}
           <div className="absolute inset-0 bg-gradient-to-b from-blue-900/40 to-blue-800/40"></div>
