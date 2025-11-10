@@ -10,16 +10,9 @@ interface FileViewerProps {
 function FileViewer({ url, type, onClose }: FileViewerProps) {
   const [error, setError] = useState<string | null>(null);
   const [content, setContent] = useState<string | null>(null);
+  const [blobUrl, setBlobUrl] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
   
-  // Convert relative URLs to absolute for iframe compatibility
-  const getAbsoluteUrl = (relativeUrl: string) => {
-    if (relativeUrl.startsWith('http://') || relativeUrl.startsWith('https://')) {
-      return relativeUrl;
-    }
-    // Use window.location to create absolute URL
-    return `${window.location.origin}${relativeUrl}`;
-  };
-
   // Ensure URL is valid - accept both relative and absolute URLs
   const isValidUrl = (url: string) => {
     if (!url) return false;
@@ -37,25 +30,60 @@ function FileViewer({ url, type, onClose }: FileViewerProps) {
   useEffect(() => {
     if (!isValidUrl(url)) {
       setError('Invalid URL provided');
+      setLoading(false);
       return;
     }
 
-    if (type?.includes('text/')) {
+    if (type?.includes('application/pdf') || type?.includes('image/')) {
+      fetchAsBlob();
+    } else if (type?.includes('text/')) {
       fetchTextContent();
+    } else {
+      setLoading(false);
     }
   }, [url, type]);
 
+  // Cleanup blob URL on unmount
+  useEffect(() => {
+    return () => {
+      if (blobUrl) {
+        URL.revokeObjectURL(blobUrl);
+      }
+    };
+  }, [blobUrl]);
+
+  const fetchAsBlob = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Failed to load file: ${response.statusText}`);
+      }
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      setBlobUrl(objectUrl);
+      setLoading(false);
+    } catch (err) {
+      console.error('Error fetching file:', err);
+      setError('Failed to load file');
+      setLoading(false);
+    }
+  };
+
   const fetchTextContent = async () => {
     try {
+      setLoading(true);
       const response = await fetch(url);
-      const text = await response.text();
       if (!response.ok) {
         throw new Error(`Failed to load content: ${response.statusText}`);
       }
+      const text = await response.text();
       setContent(text);
+      setLoading(false);
     } catch (err) {
       console.error('Error fetching text content:', err);
       setError('Failed to load file content');
+      setLoading(false);
     }
   };
 
