@@ -18,7 +18,7 @@ function Actual() {
     if (savedContractor) setContractorItems(JSON.parse(savedContractor));
   }, []);
 
-  // Sync budget values from Budget component
+  // Sync budget values and descriptions from Budget component
   useEffect(() => {
     const budgetProfessional = localStorage.getItem('professionalBudget');
     const budgetContractor = localStorage.getItem('contractorBudget');
@@ -29,7 +29,8 @@ function Actual() {
         const budgetItem = budget.find(b => b.ref === item.ref);
         return {
           ...item,
-          budget: budgetItem?.amount || 0
+          budget: budgetItem?.amount || 0,
+          description: budgetItem?.description || item.description  // Sync description
         };
       }));
     }
@@ -40,7 +41,8 @@ function Actual() {
         const budgetItem = budget.find(b => b.ref === item.ref);
         return {
           ...item,
-          budget: budgetItem?.amount || 0
+          budget: budgetItem?.amount || 0,
+          description: budgetItem?.description || item.description  // Sync description
         };
       }));
     }
