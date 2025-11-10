@@ -351,7 +351,7 @@ const Home = ({ t, language }) => {
       <section className="py-20" style={{backgroundColor: 'var(--gray-light)'}}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 lowercase" style={{color: 'var(--primary-blue)'}}>
-            {t.process.title}
+            process to filter and enrich tap water without waste
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
