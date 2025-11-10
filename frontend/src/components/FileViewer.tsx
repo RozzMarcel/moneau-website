@@ -88,6 +88,14 @@ function FileViewer({ url, type, onClose }: FileViewerProps) {
   };
 
   const renderContent = () => {
+    if (loading) {
+      return (
+        <div className="flex items-center justify-center h-full">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-monaco-bronze"></div>
+        </div>
+      );
+    }
+
     if (error) {
       return (
         <div className="flex items-center justify-center h-full">
@@ -99,27 +107,23 @@ function FileViewer({ url, type, onClose }: FileViewerProps) {
       );
     }
 
-    if (type.includes('image/')) {
+    if (type.includes('image/') && blobUrl) {
       return (
         <div className="h-full flex items-center justify-center bg-gray-800 rounded-lg">
-          {isValidUrl(url) ? (
-            <img 
-              src={getAbsoluteUrl(url)} 
-              alt="Preview" 
-              className="max-h-full max-w-full object-contain"
-              onError={() => setError('Failed to load image')}
-            />
-          ) : (
-            <div className="text-gray-400">Invalid image URL</div>
-          )}
+          <img 
+            src={blobUrl} 
+            alt="Preview" 
+            className="max-h-full max-w-full object-contain"
+            onError={() => setError('Failed to load image')}
+          />
         </div>
       );
     }
 
-    if (type.includes('application/pdf')) {
+    if (type.includes('application/pdf') && blobUrl) {
       return (
         <iframe
-          src={isValidUrl(url) ? `${getAbsoluteUrl(url)}#toolbar=0` : 'about:blank'}
+          src={`${blobUrl}#toolbar=0`}
           className="w-full h-full rounded-lg"
           title="PDF Preview"
           onError={() => setError('Failed to load PDF')}
