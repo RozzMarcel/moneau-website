@@ -231,14 +231,23 @@ function PlansRegistry({ project }: PlansRegistryProps) {
                     <button
                       onClick={() => handlePreview(plan)}
                       className="text-monaco-bronze hover:text-monaco-bronze-light"
+                      title="Preview"
                     >
                       <Eye className="h-5 w-5" />
                     </button>
                     <button
                       onClick={() => handleDownload(plan)}
                       className="text-monaco-bronze hover:text-monaco-bronze-light"
+                      title="Download"
                     >
                       <Download className="h-5 w-5" />
+                    </button>
+                    <button
+                      onClick={() => handleDelete(plan)}
+                      className="text-red-500 hover:text-red-400"
+                      title="Delete"
+                    >
+                      <Trash2 className="h-5 w-5" />
                     </button>
                   </div>
                 </td>
