@@ -41,8 +41,7 @@ function Navigation({ items, activeSection, onNavClick }: NavigationProps) {
                   flex items-center px-3 py-4 text-sm font-bold border-b-2 transition-all duration-200
                   ${(activeSection === item.id || 
                     (item.id === 'level2' && item.dropdownItems?.some(d => d.id === activeSection)) ||
-                    (item.id === 'inputs' && item.dropdownItems?.some(d => d.id === activeSection)) ||
-                    (item.id === 'risks'))
+                    (item.id === 'inputs' && item.dropdownItems?.some(d => d.id === activeSection)))
                     ? 'border-monaco-bronze text-monaco-bronze'
                     : 'border-transparent text-gray-400 hover:text-white hover:border-gray-500'
                   }
