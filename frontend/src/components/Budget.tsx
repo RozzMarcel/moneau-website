@@ -74,6 +74,24 @@ function Budget() {
     setFinancialSummary(summary);
   }, [professionalItems, contractorItems, setFinancialSummary]);
 
+  const handleDescriptionChange = (type: 'professional' | 'contractor', ref: string, value: string) => {
+    setHasUnsavedChanges(true);
+    
+    if (type === 'professional') {
+      setProfessionalItems(prevItems =>
+        prevItems.map(item =>
+          item.ref === ref ? { ...item, description: value } : item
+        )
+      );
+    } else {
+      setContractorItems(prevItems =>
+        prevItems.map(item =>
+          item.ref === ref ? { ...item, description: value } : item
+        )
+      );
+    }
+  };
+
   const handleAmountChange = (type: 'professional' | 'contractor', ref: string, value: string) => {
     const newValue = value === '' ? 0 : Math.max(Number(value) || 0, 0);
     
