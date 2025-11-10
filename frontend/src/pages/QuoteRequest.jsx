@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const API = '/api';
 
-const QuoteRequest = ({ t, language }) => {
+const QuoteRequest = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
