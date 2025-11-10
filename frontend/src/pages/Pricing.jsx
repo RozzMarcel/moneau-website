@@ -80,7 +80,7 @@ const Pricing = () => {
                       >
                         {plan.name.includes('Premium') && (
                           <div className="bg-blue-600 text-white text-center py-2 font-semibold">
-                            {language === 'fr' ? 'Le plus populaire' : 'Most Popular'}
+                            Most Popular
                           </div>
                         )}
                         <div className="p-8">
