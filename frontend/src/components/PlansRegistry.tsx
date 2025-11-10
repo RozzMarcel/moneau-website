@@ -87,14 +87,10 @@ function PlansRegistry({ project }: PlansRegistryProps) {
     try {
       setError(null);
       
-      const { data, error } = await supabase.storage
-        .from('user-uploads')
-        .createSignedUrl(plan.storage_path, 3600);
-
-      if (error) throw error;
-      if (!data?.signedUrl) throw new Error('No signed URL received');
-
-      const response = await fetch(data.signedUrl);
+      // Download from local API
+      const response = await fetch(`/api/documents/${plan.id}/download`);
+      if (!response.ok) throw new Error('Download failed');
+      
       const blob = await response.blob();
       
       const url = URL.createObjectURL(blob);
