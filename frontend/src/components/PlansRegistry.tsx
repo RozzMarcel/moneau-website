@@ -121,6 +121,30 @@ function PlansRegistry({ project }: PlansRegistryProps) {
     }
   };
 
+  const handleDelete = async (plan: any) => {
+    if (!confirm(`Are you sure you want to delete "${plan.name}"?`)) {
+      return;
+    }
+
+    try {
+      setError(null);
+
+      const response = await fetch(`/api/documents/${plan.id}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete document');
+      }
+
+      // Reload plans after deletion
+      await loadPlans();
+    } catch (err: any) {
+      console.error('Error deleting plan:', err);
+      setError(err.message || 'Failed to delete plan');
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
