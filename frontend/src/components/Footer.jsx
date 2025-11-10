@@ -9,7 +9,7 @@ const Footer = () => {
           <div>
             <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--accent-blue)'}}>Mon Eau</h3>
             <p className="text-gray-400">
-              {t.footer.description}
+              Pure and enriched water distribution systems for your home, office or restaurant.
             </p>
           </div>
 
