@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FileCheck, Calendar, AlertCircle, Upload, Download, Eye } from 'lucide-react';
+import { FileCheck, Calendar, AlertCircle, Upload, Download, Eye, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useDropzone } from 'react-dropzone';
 import FileViewer from './FileViewer';
