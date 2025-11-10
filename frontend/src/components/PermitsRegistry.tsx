@@ -73,6 +73,30 @@ function PermitsRegistry({ project }: PermitsRegistryProps) {
     }
   };
 
+  const handleDelete = async (permit: any) => {
+    if (!confirm(`Are you sure you want to delete "${permit.name}"?`)) {
+      return;
+    }
+
+    try {
+      setError(null);
+
+      const response = await fetch(`/api/documents/${permit.id}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete document');
+      }
+
+      // Reload permits after deletion
+      await loadPermits();
+    } catch (err: any) {
+      console.error('Error deleting permit:', err);
+      setError(err.message || 'Failed to delete permit');
+    }
+  };
+
   const onDrop = React.useCallback(async (acceptedFiles: File[]) => {
     setUploading(true);
     setError(null);
