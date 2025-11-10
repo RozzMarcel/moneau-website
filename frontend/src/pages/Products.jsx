@@ -4,7 +4,7 @@ import axios from 'axios';
 
 const API = '/api';
 
-const Products = ({ t, language }) => {
+const Products = () => {
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
