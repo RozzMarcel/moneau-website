@@ -1,34 +1,51 @@
-import { createClient } from '@supabase/supabase-js';
+// Supabase has been replaced with local API
+// This file is kept for backward compatibility but uses mock client
 
-export const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL!,       // set in your .env
-  import.meta.env.VITE_SUPABASE_ANON_KEY!,  // set in your .env
-  {
+const mockSupabaseClient = {
+  from: () => ({
+    select: () => Promise.resolve({ data: [], error: null }),
+    insert: () => Promise.resolve({ data: null, error: null }),
+    update: () => Promise.resolve({ data: null, error: null }),
+    delete: () => Promise.resolve({ data: null, error: null }),
+    upsert: () => Promise.resolve({ data: null, error: null }),
+  }),
   auth: {
-    persistSession: false,
-    autoRefreshToken: true,
-    detectSessionInUrl: false,
-    storage: window.sessionStorage
+    getUser: () => Promise.resolve({ 
+      data: { user: { id: 'default-user', email: 'user@example.com' } }, 
+      error: null 
+    }),
+    getSession: () => Promise.resolve({ 
+      data: { session: { access_token: 'mock-token' } }, 
+      error: null 
+    }),
+    signInWithPassword: () => Promise.resolve({ 
+      data: { user: { id: 'default-user', email: 'user@example.com' }, session: {} }, 
+      error: null 
+    }),
+    signUp: () => Promise.resolve({ 
+      data: { user: { id: 'default-user', email: 'user@example.com' } }, 
+      error: null 
+    }),
+    signOut: () => Promise.resolve({ error: null }),
+    admin: {
+      listUsers: () => Promise.resolve({ 
+        data: { users: [{ id: 'default-user', email: 'user@example.com' }] }, 
+        error: null 
+      })
+    }
+  },
+  storage: {
+    from: () => ({
+      upload: () => Promise.resolve({ data: { path: 'mock-path' }, error: null }),
+      getPublicUrl: () => ({ data: { publicUrl: 'mock-url' } }),
+      remove: () => Promise.resolve({ data: null, error: null }),
+    })
   }
-});
+};
+
+export const supabase = mockSupabaseClient as any;
 
 export const testConnection = async () => {
-  if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-    console.warn('Supabase not configured');
-    return false;
-  }
-
-  try {
-    const { data, error } = await supabase.from('projects').select('id').limit(1);
-    
-    if (error) {
-      console.warn('Supabase connection test failed:', error.message);
-      return false;
-    }
-    
-    return true;
-  } catch (err) {
-    console.warn('Supabase connection error:', err);
-    return false;
-  }
+  console.log('Using local API instead of Supabase');
+  return true;
 };
