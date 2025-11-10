@@ -98,6 +98,47 @@ function PermitsRegistry({ project }: PermitsRegistryProps) {
     }
   };
 
+  const handleNameClick = (documentId: string) => {
+    const confirmed = window.confirm('Are you sure you wish to rename this document?');
+    if (confirmed) {
+      setTimeout(() => {
+        setEditingName(documentId);
+      }, 0);
+    }
+  };
+
+  const handleNameChange = async (documentId: string, newName: string) => {
+    try {
+      setError(null);
+
+      const response = await fetch(`/api/documents/${documentId}/rename`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ name: newName }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to rename document');
+      }
+
+      // Update local state
+      setPermits(prevPermits =>
+        prevPermits.map(permit =>
+          permit.id === documentId ? { ...permit, name: newName } : permit
+        )
+      );
+    } catch (err: any) {
+      console.error('Error renaming document:', err);
+      setError(err.message || 'Failed to rename document');
+    }
+  };
+
+  const handleNameBlur = () => {
+    setEditingName(null);
+  };
+
   const onDrop = React.useCallback(async (acceptedFiles: File[]) => {
     setUploading(true);
     setError(null);
