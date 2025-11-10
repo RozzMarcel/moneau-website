@@ -109,18 +109,10 @@ function PhotosRegistry({ project }: PhotosRegistryProps) {
     try {
       setError(null);
 
-      const { data, error } = await supabase.storage
-        .from('user-uploads')
-        .createSignedUrl(photo.storage_path, 3600);
-
-      if (error) {
-        throw error;
-      }
+      // Download from local API
+      const response = await fetch(`/api/documents/${photo.id}/download`);
+      if (!response.ok) throw new Error('Download failed');
       
-      if (!data?.signedUrl) throw new Error('No signed URL received');
-
-      // Download the file using the signed URL
-      const response = await fetch(data.signedUrl);
       const blob = await response.blob();
       
       const url = URL.createObjectURL(blob);
@@ -141,17 +133,10 @@ function PhotosRegistry({ project }: PhotosRegistryProps) {
     try {
       setError(null);
 
-      const { data: urlData, error: urlError } = await supabase.storage
-        .from('user-uploads')
-        .createSignedUrl(photo.storage_path, 3600); // 1 hour expiry
-
-      if (urlError) throw urlError;
-
-      if (!urlData?.signedUrl) {
-        throw new Error('Failed to generate preview URL');
-      }
-
-      setPreview({ url: urlData.signedUrl, type: photo.type });
+      // Use the local API download endpoint
+      const downloadUrl = `/api/documents/${photo.id}/download`;
+      
+      setPreview({ url: downloadUrl, type: photo.type || 'image/jpeg' });
     } catch (err: any) {
       console.error('Error getting preview URL:', err);
       setError(err.message || 'Failed to load preview');
