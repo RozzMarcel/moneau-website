@@ -163,11 +163,27 @@ const Home = ({ t, language }) => {
         </div>
       </section>
 
+      {/* Water Purification Process Section */}
+      <section className="py-20" style={{backgroundColor: 'var(--light-blue)'}}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12" style={{color: 'var(--primary-blue)'}}>
+            Our Purification & Mineralisation Process
+          </h2>
+          <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+            <img 
+              src="/moneau-process.png" 
+              alt="Mon Eau Purification Process" 
+              className="w-full h-auto"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Categories Section */}
       <section className="py-20" style={{backgroundColor: 'var(--gray-light)'}}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 lowercase" style={{color: 'var(--primary-blue)'}}>
-            {t.categories.title}
+            water distribution systems
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
