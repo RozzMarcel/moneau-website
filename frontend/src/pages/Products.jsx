@@ -159,7 +159,7 @@ const Products = () => {
                       className="block w-full text-center bg-blue-600 text-white py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors"
                       style={{backgroundColor: 'var(--primary-blue)'}}
                     >
-                      {t.nav.quote}
+                      Request Quote
                     </Link>
                   </div>
                 </div>
