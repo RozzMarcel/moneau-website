@@ -21,42 +21,24 @@ const Navbar = ({ language, setLanguage, t }) => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <Link to="/" className="text-gray-700 hover:text-primary-blue transition-colors">
-              {t.nav.home}
+              Home
             </Link>
             <Link to="/products" className="text-gray-700 hover:text-primary-blue transition-colors">
-              {t.nav.products}
+              Products
             </Link>
             <Link to="/pricing" className="text-gray-700 hover:text-primary-blue transition-colors">
-              {t.nav.pricing}
+              Pricing
             </Link>
             <Link to="/contact" className="text-gray-700 hover:text-primary-blue transition-colors">
-              {t.nav.contact}
+              Contact
             </Link>
             <Link 
               to="/quote" 
               className="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-colors"
               style={{backgroundColor: 'var(--primary-blue)'}}
             >
-              {t.nav.quote}
+              Request Quote
             </Link>
-            
-            {/* Language Switcher */}
-            <div className="flex space-x-2">
-              <button
-                onClick={() => setLanguage('fr')}
-                className={`px-3 py-1 rounded ${language === 'fr' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
-                style={language === 'fr' ? {backgroundColor: 'var(--primary-blue)'} : {}}
-              >
-                FR
-              </button>
-              <button
-                onClick={() => setLanguage('en')}
-                className={`px-3 py-1 rounded ${language === 'en' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
-                style={language === 'en' ? {backgroundColor: 'var(--primary-blue)'} : {}}
-              >
-                EN
-              </button>
-            </div>
           </div>
 
           {/* Mobile menu button */}
