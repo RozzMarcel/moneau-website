@@ -122,12 +122,25 @@ function FileViewer({ url, type, onClose }: FileViewerProps) {
 
     if (type.includes('application/pdf') && blobUrl) {
       return (
-        <iframe
-          src={`${blobUrl}#toolbar=0`}
-          className="w-full h-full rounded-lg"
-          title="PDF Preview"
-          onError={() => setError('Failed to load PDF')}
-        />
+        <div className="h-full flex flex-col">
+          <div className="flex-1 bg-gray-800 rounded-lg overflow-hidden">
+            <embed
+              src={blobUrl}
+              type="application/pdf"
+              className="w-full h-full"
+            />
+          </div>
+          <div className="mt-4 text-center">
+            <a 
+              href={blobUrl} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="px-4 py-2 bg-monaco-bronze text-white rounded hover:bg-monaco-bronze-light transition-colors inline-block"
+            >
+              Open in New Tab
+            </a>
+          </div>
+        </div>
       );
     }
 
