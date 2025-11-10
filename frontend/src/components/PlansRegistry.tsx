@@ -369,6 +369,23 @@ function PlansRegistry({ project }: PlansRegistryProps) {
           onClose={() => setPreview(null)} 
         />
       )}
+
+      {/* Custom Confirmation Dialog */}
+      <ConfirmDialog
+        isOpen={confirmDialog?.isOpen || false}
+        title="Project Manager"
+        message={
+          confirmDialog?.type === 'delete' 
+            ? `Are you sure you want to delete "${confirmDialog.documentName}"?`
+            : confirmDialog?.type === 'rename'
+            ? 'Are you sure you wish to rename this document?'
+            : ''
+        }
+        onConfirm={handleConfirmAction}
+        onCancel={handleCancelAction}
+        confirmText={confirmDialog?.type === 'delete' ? 'Delete' : 'OK'}
+        cancelText="Cancel"
+      />
     </div>
   );
 }
