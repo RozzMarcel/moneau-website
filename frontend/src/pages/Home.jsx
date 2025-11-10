@@ -378,8 +378,8 @@ const Home = ({ t, language }) => {
               <div className="w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center text-white text-3xl font-bold" style={{backgroundColor: 'var(--primary-blue)'}}>
                 3
               </div>
-              <h3 className="text-2xl font-bold mb-3 lowercase" style={{color: 'var(--dark-blue)'}}>{t.process.step3.title}</h3>
-              <p className="text-gray-600 lowercase">{t.process.step3.description}</p>
+              <h3 className="text-2xl font-bold mb-3 lowercase" style={{color: 'var(--dark-blue)'}}>Step 3</h3>
+              <p className="text-gray-600 lowercase">Our team will install your system</p>
             </div>
 
             {/* Step 4 */}
