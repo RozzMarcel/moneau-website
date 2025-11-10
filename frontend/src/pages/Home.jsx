@@ -90,7 +90,7 @@ const Home = ({ t, language }) => {
               <div 
                 className="h-96 bg-cover bg-center"
                 style={{
-                  backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 119, 190, 0.7)), url('https://images.unsplash.com/photo-1662647344062-b0cdb1ed7227?w=800&q=80')`
+                  backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 119, 190, 0.7)), url('https://moneau.info/wp-content/uploads/2023/05/mali-desha-OSEMvBFAIms-unsplash-scaled.jpg')`
                 }}
               >
                 <div className="h-full flex flex-col justify-end p-8 text-white">
