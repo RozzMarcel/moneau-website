@@ -115,16 +115,10 @@ function PlansRegistry({ project }: PlansRegistryProps) {
     try {
       setError(null);
 
-      const { data: urlData, error: urlError } = await supabase.storage
-        .from('user-uploads')
-        .createSignedUrl(plan.storage_path, 3600);
-
-      if (urlError) throw urlError;
-      if (!urlData?.signedUrl) {
-        throw new Error('Failed to generate preview URL');
-      }
-
-      setPreview({ url: urlData.signedUrl, type: plan.type });
+      // Use the local API download endpoint
+      const downloadUrl = `/api/documents/${plan.id}/download`;
+      
+      setPreview({ url: downloadUrl, type: plan.type || 'application/pdf' });
     } catch (err: any) {
       console.error('Error getting preview URL:', err);
       setError(err.message || 'Failed to load preview');
