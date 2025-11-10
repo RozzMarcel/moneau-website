@@ -141,7 +141,7 @@ const Products = () => {
                     </p>
                     <div className="mb-4">
                       <h4 className="font-semibold mb-2" style={{color: 'var(--primary-blue)'}}>
-                        {language === 'fr' ? 'Caractéristiques:' : 'Features:'}
+                        Features:
                       </h4>
                       <ul className="space-y-1">
                         {product.features.slice(0, 3).map((feature, idx) => (
