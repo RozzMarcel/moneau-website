@@ -19,6 +19,7 @@ function Admin() {
   const sections = [
     {
       id: 'users',
+      name: 'User Management',
       title: 'User Management',
       description: 'Manage users, invitations, and access control',
       icon: Users as React.ElementType,
@@ -26,6 +27,7 @@ function Admin() {
     },
     {
       id: 'roles',
+      name: 'Role Management',
       title: 'Role Management',
       description: 'Configure roles and permissions',
       icon: Shield as React.ElementType,
@@ -34,6 +36,7 @@ function Admin() {
     {
       id: 'approvals',
       name: 'Registration Requests',
+      title: 'Registration Requests',
       description: 'Review and approve new user registrations',
       icon: UserPlus as React.ElementType,
       color: 'bg-green-500/10 text-green-500 border-green-500/20'
@@ -41,9 +44,26 @@ function Admin() {
     {
       id: 'settings',
       name: 'System Settings',
+      title: 'System Settings',
       description: 'Configure system-wide settings and preferences',
       icon: Settings as React.ElementType,
       color: 'bg-orange-500/10 text-orange-500 border-orange-500/20'
+    },
+    {
+      id: 'notifications',
+      name: 'Notifications',
+      title: 'Notifications',
+      description: 'Manage email and system notifications',
+      icon: Bell as React.ElementType,
+      color: 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20'
+    },
+    {
+      id: 'database',
+      name: 'Database',
+      title: 'Database',
+      description: 'Database backup and maintenance',
+      icon: Database as React.ElementType,
+      color: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20'
     }
   ];
 
