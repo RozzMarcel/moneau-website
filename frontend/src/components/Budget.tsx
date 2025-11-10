@@ -78,7 +78,10 @@ function Budget() {
   const handleDescriptionClick = (type: 'professional' | 'contractor', ref: string) => {
     const confirmed = window.confirm('Are you sure you wish to edit this description? This will also update the description in the Actual section.');
     if (confirmed) {
-      setEditingDescription({ type, ref });
+      // Use setTimeout to ensure the state updates after the dialog closes
+      setTimeout(() => {
+        setEditingDescription({ type, ref });
+      }, 0);
     }
   };
 
