@@ -318,8 +318,8 @@ const Home = ({ t, language }) => {
                   <path fillRule="evenodd" d="M5.05 3.636a1 1 0 010 1.414 7 7 0 000 9.9 1 1 0 11-1.414 1.414 9 9 0 010-12.728 1 1 0 011.414 0zm9.9 0a1 1 0 011.414 0 9 9 0 010 12.728 1 1 0 11-1.414-1.414 7 7 0 000-9.9 1 1 0 010-1.414zM7.879 6.464a1 1 0 010 1.414 3 3 0 000 4.243 1 1 0 11-1.415 1.414 5 5 0 010-7.07 1 1 0 011.415 0zm4.242 0a1 1 0 011.415 0 5 5 0 010 7.072 1 1 0 01-1.415-1.415 3 3 0 000-4.242 1 1 0 010-1.415zM10 9a1 1 0 011 1v.01a1 1 0 11-2 0V10a1 1 0 011-1z" clipRule="evenodd"/>
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>{t.benefits.hydration.title}</h3>
-              <p className="text-gray-600">{t.benefits.hydration.description}</p>
+              <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Hydrating pH levels</h3>
+              <p className="text-gray-600">Our water has a high alkaline pH level, giving you superior hydration performance. Drinking 1 liter of our water equals 1.3 liters of most tap water!</p>
             </div>
 
             {/* Filtered */}
