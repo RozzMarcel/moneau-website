@@ -264,10 +264,14 @@ function Budget() {
                     {editingDescription?.type === 'contractor' && editingDescription?.ref === item.ref ? (
                       <input
                         type="text"
-                        className="w-full bg-gray-700 border-gray-600 rounded-lg px-3 py-1 focus:ring-monaco-bronze focus:border-monaco-bronze text-white"
+                        className="w-full bg-gray-700 border border-monaco-bronze rounded-lg px-3 py-1 focus:ring-2 focus:ring-monaco-bronze focus:border-monaco-bronze text-white"
                         value={item.description}
                         onChange={(e) => handleDescriptionChange('contractor', item.ref, e.target.value)}
                         onBlur={handleDescriptionBlur}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') handleDescriptionBlur();
+                          if (e.key === 'Escape') handleDescriptionBlur();
+                        }}
                         autoFocus
                         placeholder="Enter description"
                       />
