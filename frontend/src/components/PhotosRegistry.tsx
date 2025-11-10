@@ -143,6 +143,25 @@ function PhotosRegistry({ project }: PhotosRegistryProps) {
     }
   };
 
+  const handleDelete = async (photo: any) => {
+    try {
+      setError(null);
+
+      // Delete from local API
+      const response = await fetch(`/api/documents/${photo.id}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) throw new Error('Delete failed');
+
+      // Reload photos after successful deletion
+      loadPhotos();
+    } catch (err: any) {
+      console.error('Error deleting photo:', err);
+      setError(err.message || 'Failed to delete photo');
+    }
+  };
+
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: {
