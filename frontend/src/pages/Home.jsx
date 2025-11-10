@@ -46,30 +46,29 @@ const Home = ({ t, language }) => {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section 
-        className="relative h-screen flex items-center justify-center bg-cover bg-center"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0, 119, 190, 0.3), rgba(0, 74, 124, 0.3)), url('https://moneau.info/wp-content/uploads/2023/05/cosmic-timetraveler-ALXBUzVcruQ-unsplash-scaled.jpg')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      >
-        <div className="text-center text-white px-4 max-w-4xl">
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        {/* Background Video */}
+        <div className="absolute inset-0 w-full h-full">
+          <iframe 
+            className="absolute top-1/2 left-1/2 w-[177.77777778vh] h-[56.25vw] min-h-full min-w-full -translate-x-1/2 -translate-y-1/2"
+            src="https://www.youtube.com/embed/RLn1ErhxOPo?autoplay=1&mute=1&loop=1&playlist=RLn1ErhxOPo&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1" 
+            title="Water Droplets Background" 
+            frameBorder="0" 
+            allow="autoplay; encrypted-media" 
+          />
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-blue-900/40 to-blue-800/40"></div>
+        </div>
+
+        <div className="relative z-10 text-center text-white px-4 max-w-4xl">
           <h2 className="text-4xl md:text-5xl font-light mb-4 lowercase">pure & mineralised water</h2>
           <h2 className="text-2xl md:text-3xl font-light mb-12 lowercase">designed and made in monaco</h2>
           
-          <div className="space-y-3 mb-12">
+          <div className="space-y-3">
             <p className="text-xl md:text-2xl">99.9% of impurities removed</p>
             <p className="text-xl md:text-2xl">naturally rich in magnesium</p>
             <p className="text-xl md:text-2xl">enhanced with essential minerals</p>
           </div>
-
-          <Link 
-            to="/quote" 
-            className="inline-block bg-white text-blue-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors"
-          >
-            Request Quote
-          </Link>
         </div>
       </section>
 
