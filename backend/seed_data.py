@@ -119,7 +119,7 @@ async def seed_products():
                 "power": "220V",
                 "service": "100-200 couverts/jour"
             },
-            "image_url": ""
+            "image_url": "https://www.blupura.com/wp-content/uploads/2023/07/hp-tabs.jpg"
         },
         {
             "id": str(uuid.uuid4()),
@@ -139,7 +139,7 @@ async def seed_products():
                 "power": "380V",
                 "service": "200+ couverts/jour"
             },
-            "image_url": ""
+            "image_url": "https://www.blupura.com/wp-content/uploads/2023/07/hp-tabs-3.png"
         }
     ]
     
