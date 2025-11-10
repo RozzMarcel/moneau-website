@@ -38,7 +38,7 @@ const Contact = () => {
       });
     } catch (error) {
       console.error('Error submitting contact form:', error);
-      setStatus({ type: 'error', message: t.contact.error });
+      setStatus({ type: 'error', message: 'An error occurred. Please try again.' });
     } finally {
       setLoading(false);
     }
