@@ -130,14 +130,45 @@ function PlansRegistry({ project }: PlansRegistryProps) {
   };
 
   const handleDelete = async (plan: any) => {
-    if (!confirm(`Are you sure you want to delete "${plan.name}"?`)) {
-      return;
-    }
+    setConfirmDialog({
+      isOpen: true,
+      type: 'delete',
+      documentId: plan.id,
+      documentName: plan.name
+    });
+  };
 
+  const handleNameClick = (documentId: string, documentName: string) => {
+    setConfirmDialog({
+      isOpen: true,
+      type: 'rename',
+      documentId: documentId,
+      documentName: documentName
+    });
+  };
+
+  const handleConfirmAction = async () => {
+    if (!confirmDialog) return;
+
+    if (confirmDialog.type === 'delete') {
+      await performDelete(confirmDialog.documentId);
+    } else if (confirmDialog.type === 'rename') {
+      setTimeout(() => {
+        setEditingName(confirmDialog.documentId);
+      }, 0);
+    }
+    setConfirmDialog(null);
+  };
+
+  const handleCancelAction = () => {
+    setConfirmDialog(null);
+  };
+
+  const performDelete = async (documentId: string) => {
     try {
       setError(null);
 
-      const response = await fetch(`/api/documents/${plan.id}`, {
+      const response = await fetch(`/api/documents/${documentId}`, {
         method: 'DELETE',
       });
 
@@ -150,15 +181,6 @@ function PlansRegistry({ project }: PlansRegistryProps) {
     } catch (err: any) {
       console.error('Error deleting plan:', err);
       setError(err.message || 'Failed to delete plan');
-    }
-  };
-
-  const handleNameClick = (documentId: string) => {
-    const confirmed = window.confirm('Are you sure you wish to rename this document?');
-    if (confirmed) {
-      setTimeout(() => {
-        setEditingName(documentId);
-      }, 0);
     }
   };
 
