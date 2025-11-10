@@ -175,12 +175,10 @@ const Pricing = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-bold mb-2" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Support dédié' : 'Dedicated support'}
+                Dedicated support
               </h3>
               <p className="text-gray-600">
-                {language === 'fr'
-                  ? 'Notre équipe est toujours disponible pour répondre à vos questions'
-                  : 'Our team is always available to answer your questions'}
+                Our team is always available to answer your questions
               </p>
             </div>
           </div>
