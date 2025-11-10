@@ -15,26 +15,26 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">{t.footer.links}</h4>
+            <h4 className="text-lg font-semibold mb-4">Quick links</h4>
             <ul className="space-y-2">
               <li>
                 <Link to="/" className="text-gray-400 hover:text-white transition-colors">
-                  {t.nav.home}
+                  Home
                 </Link>
               </li>
               <li>
                 <Link to="/products" className="text-gray-400 hover:text-white transition-colors">
-                  {t.nav.products}
+                  Products
                 </Link>
               </li>
               <li>
                 <Link to="/pricing" className="text-gray-400 hover:text-white transition-colors">
-                  {t.nav.pricing}
+                  Pricing
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="text-gray-400 hover:text-white transition-colors">
-                  {t.nav.contact}
+                  Contact
                 </Link>
               </li>
             </ul>
@@ -42,7 +42,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">{t.footer.contact}</h4>
+            <h4 className="text-lg font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-gray-400">
               <li>Monaco</li>
               <li>Email: info@moneau.info</li>
