@@ -173,18 +173,16 @@ const Products = () => {
       <section className="py-20 bg-blue-600 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold mb-6">
-            {language === 'fr' ? 'Prêt à commencer?' : 'Ready to get started?'}
+            Ready to get started?
           </h2>
           <p className="text-xl mb-8">
-            {language === 'fr' 
-              ? 'Contactez-nous dès aujourd\'hui pour obtenir un devis personnalisé'
-              : 'Contact us today to get a personalized quote'}
+            Contact us today to get a personalized quote
           </p>
           <Link
             to="/quote"
             className="inline-block bg-white text-blue-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors"
           >
-            {t.nav.quote}
+            Request Quote
           </Link>
         </div>
       </section>
