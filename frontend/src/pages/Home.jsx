@@ -281,7 +281,7 @@ const Home = ({ t, language }) => {
                 </svg>
               </div>
               <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Engineered for Everyday Wellness</h3>
-              <p className="text-gray-600">Designed and perfected in Monaco, the Mon Eau system delivers the ideal balance of purity and minerals for natural hydration and comfort. Clean, refreshing, and perfectly balanced — for work, home, and hospitality.</p>
+              <p className="text-gray-600">Designed and perfected in Monaco, Mon Eau delivers an ideal balance of purity and essential minerals. Clean, refreshing, and perfectly composed — for your home, office, or hospitality setting.</p>
             </div>
 
             {/* Hydration */}
