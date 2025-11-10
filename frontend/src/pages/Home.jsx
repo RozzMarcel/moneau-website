@@ -348,16 +348,6 @@ const Home = ({ t, language }) => {
               <p className="text-gray-600 lowercase">Cheers!</p>
             </div>
           </div>
-
-          <div className="text-center mt-12">
-            <Link 
-              to="/quote"
-              className="inline-block bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-700 transition-colors"
-              style={{backgroundColor: 'var(--primary-blue)'}}
-            >
-              {t.nav.quote}
-            </Link>
-          </div>
         </div>
       </section>
 
