@@ -133,42 +133,42 @@ const Home = ({ t, language }) => {
               </p>
             </div>
 
-            {/* Waterfall Image - Artistic Display */}
+            {/* Waterfall Image with Text Overlay */}
             <div className="mt-16 mb-12">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
                 <img 
                   src="https://moneau.info/wp-content/uploads/2023/05/cosmic-timetraveler-ALXBUzVcruQ-unsplash-scaled.jpg"
                   alt="Pure Water Flow"
-                  className="w-full h-[500px] object-cover"
+                  className="w-full h-[600px] object-cover"
                 />
-                {/* Subtle gradient overlay for depth */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+                {/* Gradient overlay for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
                 {/* Artistic frame effect */}
                 <div className="absolute inset-0 border-8 border-white/10 rounded-3xl pointer-events-none"></div>
-              </div>
-            </div>
-
-            <div className="mt-12 text-center">
-              <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--primary-blue)'}}>
-                A Monaco Standard
-              </h3>
-              <p className="text-xl font-semibold">
-                Pure. Mineralised. Engineered in Monaco.
-              </p>
-              <p className="mt-4">
-                Experience water designed, developed, and perfected in the Principality — for those who value wellness, quality, and local excellence.
-              </p>
-              <div className="mt-8">
-                <Link 
-                  to="/contact"
-                  className="inline-block bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-700 transition-colors"
-                  style={{backgroundColor: 'var(--primary-blue)'}}
-                >
-                  Contact Us
-                </Link>
-                <p className="mt-4 text-gray-600">
-                  for installations, service, or partnership enquiries
-                </p>
+                
+                {/* Text Overlay */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4">
+                  <h3 className="text-4xl md:text-5xl font-bold mb-6">
+                    A Monaco Standard
+                  </h3>
+                  <p className="text-2xl md:text-3xl font-semibold mb-6">
+                    Pure. Mineralised. Engineered in Monaco.
+                  </p>
+                  <p className="text-lg md:text-xl max-w-3xl mb-8">
+                    Experience water designed, developed, and perfected in the Principality — for those who value wellness, quality, and local excellence.
+                  </p>
+                  <div>
+                    <Link 
+                      to="/contact"
+                      className="inline-block bg-white text-blue-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors shadow-lg"
+                    >
+                      Contact Us
+                    </Link>
+                    <p className="mt-4 text-white/90 text-sm">
+                      for installations, service, or partnership enquiries
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
