@@ -1,42 +1,20 @@
 import { useState, useEffect } from 'react';
-import { Users, Shield, UserPlus, Settings, AlertCircle, ChevronRight } from 'lucide-react';
-import { supabase } from '../lib/supabase';
-import { canAccessAdmin } from '../lib/auth';
+import { Users, Shield, UserPlus, Settings, AlertCircle, ChevronRight, Mail, Key, Database, Bell } from 'lucide-react';
+import UserManagement from './UserManagement';
+import RoleManagement from './RoleManagement';
+import AdminApproval from './AdminApproval';
 
 function Admin() {
   const [activeSection, setActiveSection] = useState('users');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [hasAccess, setHasAccess] = useState(false);
+  const [hasAccess, setHasAccess] = useState(true); // Default to true for local development
 
   useEffect(() => {
-    checkAccess();
+    // No authentication check needed for local development
+    setHasAccess(true);
+    setLoading(false);
   }, []);
-
-  const checkAccess = async () => {
-    try {
-      setLoading(true);
-      const { data: { user } } = await supabase.auth.getUser();
-      
-      if (!user) {
-        setError('Please sign in to access this page');
-        return;
-      }
-
-      const hasAdminAccess = await canAccessAdmin(user.id);
-      if (!hasAdminAccess) {
-        setError('You do not have permission to access this page');
-        return;
-      }
-
-      setHasAccess(true);
-    } catch (err) {
-      console.error('Error checking access:', err);
-      setError('Failed to verify access permissions');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const sections = [
     {
