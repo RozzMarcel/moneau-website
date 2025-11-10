@@ -28,15 +28,13 @@ function PhotosRegistry({ project }: PhotosRegistryProps) {
       setLoading(true);
       setError(null);
 
-      const { data, error: queryError } = await supabase
-        .from('document_registry')
-        .select('id, name, metadata->description as description, uploaded_at, storage_path, type')
-        .eq('project_id', project.id)
-        .eq('section', 'photos')
-        .order('uploaded_at', { ascending: false });
-
-      if (queryError) throw queryError;
-      setPhotos(data || []);
+      const response = await fetch(`/api/projects/${project.id}/documents`);
+      if (!response.ok) throw new Error('Failed to load documents');
+      
+      const documents = await response.json();
+      // Filter for photos category
+      const photoDocuments = documents.filter((doc: any) => doc.category === 'photos');
+      setPhotos(photoDocuments);
 
     } catch (err) {
       console.error('Error loading photos:', err);
