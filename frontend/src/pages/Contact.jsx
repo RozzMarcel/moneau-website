@@ -185,7 +185,7 @@ const Contact = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-bold mb-2" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Adresse' : 'Address'}
+                Address
               </h3>
               <p className="text-gray-600">Monaco</p>
             </div>
@@ -196,7 +196,7 @@ const Contact = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-bold mb-2" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Téléphone' : 'Phone'}
+                Phone
               </h3>
               <p className="text-gray-600">+377 XX XX XX XX</p>
             </div>
