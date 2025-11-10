@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { useDropzone } from 'react-dropzone';
 import { uploadFileToCategory } from '../lib/fileUpload';
 import FileViewer from './FileViewer';
+import ConfirmDialog from './ConfirmDialog';
 
 interface PlansRegistryProps {
   project: any;
