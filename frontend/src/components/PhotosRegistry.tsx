@@ -68,35 +68,15 @@ function PhotosRegistry({ project }: PhotosRegistryProps) {
 
         const data = await response.json();
         console.log('Upload successful:', data);
-
-        // Save to document registry using mock Supabase client
-        const { error: registryError } = await supabase
-          .from('document_registry')
-          .insert({
-            project_id: project.id,
-            section: 'photos',
-            name: file.name,
-          type: file.type,
-          size: file.size,
-          storage_path: data.path,
-          uploaded_by: session.user?.email || 'unknown',
-          metadata: {
-            description: ''
-          }
-        });
-
-      if (registryError) {
-        console.error('Registry error:', registryError);
-        setError(`Registry error: ${registryError.message}`);
-        setUploading(false);
-        return;
       }
 
-      console.log('Saved at:', data.path, '\nSigned URL:', signed?.signedUrl);
+      setUploading(false);
+      loadPhotos();
+    } catch (err: any) {
+      console.error('Upload error:', err);
+      setError(err.message || 'Upload failed');
+      setUploading(false);
     }
-
-    setUploading(false);
-    loadPhotos();
   }, [project.id]);
 
   const handleDescriptionEdit = async (photo: any) => {
