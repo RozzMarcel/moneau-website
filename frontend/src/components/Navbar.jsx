@@ -19,16 +19,16 @@ const Navbar = ({ language, setLanguage, t }) => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link to="/" className="text-gray-700 hover:text-primary-blue transition-colors">
+            <Link to="/" className="text-white hover:text-blue-400 transition-colors">
               Home
             </Link>
-            <Link to="/products" className="text-gray-700 hover:text-primary-blue transition-colors">
+            <Link to="/products" className="text-white hover:text-blue-400 transition-colors">
               Products
             </Link>
-            <Link to="/pricing" className="text-gray-700 hover:text-primary-blue transition-colors">
+            <Link to="/pricing" className="text-white hover:text-blue-400 transition-colors">
               Pricing
             </Link>
-            <Link to="/contact" className="text-gray-700 hover:text-primary-blue transition-colors">
+            <Link to="/contact" className="text-white hover:text-blue-400 transition-colors">
               Contact
             </Link>
             <Link 
