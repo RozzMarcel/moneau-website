@@ -82,13 +82,18 @@ function Budget() {
   }, [professionalItems, contractorItems, setFinancialSummary]);
 
   const handleDescriptionClick = (type: 'professional' | 'contractor', ref: string) => {
-    const confirmed = window.confirm('Are you sure you wish to edit this description? This will also update the description in the Actual section.');
-    if (confirmed) {
-      // Use setTimeout to ensure the state updates after the dialog closes
-      setTimeout(() => {
-        setEditingDescription({ type, ref });
-      }, 0);
+    setConfirmDialog({ isOpen: true, type, ref });
+  };
+
+  const handleConfirmEdit = () => {
+    if (confirmDialog) {
+      setEditingDescription({ type: confirmDialog.type, ref: confirmDialog.ref });
+      setConfirmDialog(null);
     }
+  };
+
+  const handleCancelEdit = () => {
+    setConfirmDialog(null);
   };
 
   const handleDescriptionChange = (type: 'professional' | 'contractor', ref: string, value: string) => {
