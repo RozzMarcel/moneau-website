@@ -247,30 +247,6 @@ const Home = ({ t, language }) => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-20" style={{backgroundColor: 'var(--light-blue)'}}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-5xl font-bold mb-2" style={{color: 'var(--primary-blue)'}}>{stats.installations}+</div>
-              <p className="text-gray-700">Water filtration machines installed</p>
-            </div>
-            <div>
-              <div className="text-5xl font-bold mb-2" style={{color: 'var(--primary-blue)'}}>{stats.bottles}k</div>
-              <p className="text-gray-700">Plastic bottles saved</p>
-            </div>
-            <div>
-              <div className="text-5xl font-bold mb-2" style={{color: 'var(--primary-blue)'}}>{stats.liters}million</div>
-              <p className="text-gray-700">Liters of water distributed</p>
-            </div>
-            <div>
-              <div className="text-5xl font-bold mb-2" style={{color: 'var(--primary-blue)'}}>&euro;{stats.savings}k</div>
-              <p className="text-gray-700">saved</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Benefits Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
