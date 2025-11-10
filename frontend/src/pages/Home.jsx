@@ -302,8 +302,8 @@ const Home = ({ t, language }) => {
                   <path fillRule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clipRule="evenodd"/>
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Filtered, not stripped</h3>
-              <p className="text-gray-600">While we filter the water, we do not remove essential minerals and vitamins. In fact, water comes out with more nutrients after filtration.</p>
+              <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Filtered — and Enriched</h3>
+              <p className="text-gray-600">We remove impurities, not goodness. Our Monaco-engineered process retains essential minerals like calcium and magnesium, then gently re-mineralises the water for perfect balance and taste.</p>
             </div>
 
             {/* Maintenance */}
