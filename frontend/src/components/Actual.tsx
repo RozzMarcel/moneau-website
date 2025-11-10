@@ -133,16 +133,9 @@ function Actual() {
                 <tr key={item.ref}>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{item.ref}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                    {item.description.toLowerCase().includes('other') ? (
-                      <input
-                        type="text"
-                        className="w-full bg-gray-700 border-gray-600 rounded-lg px-3 py-1 focus:ring-monaco-bronze focus:border-monaco-bronze text-white"
-                        value={item.description}
-                        onChange={(e) => handleInputChange('professional', item.ref, 'description', e.target.value)}
-                        placeholder="Enter description"
-                      />
-                    ) : (
-                      item.description
+                    {item.description}
+                    {item.description !== professionalActual.find(orig => orig.ref === item.ref)?.description && (
+                      <span className="ml-2 text-xs text-monaco-bronze" title="Description edited in Budget">✎</span>
                     )}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
