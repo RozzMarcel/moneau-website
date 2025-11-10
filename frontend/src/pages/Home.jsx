@@ -303,7 +303,7 @@ const Home = ({ t, language }) => {
                 </svg>
               </div>
               <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Filtered — and Enriched</h3>
-              <p className="text-gray-600">We remove impurities, not goodness. Our Monaco-engineered process retains essential minerals like calcium and magnesium, then gently re-mineralises the water for perfect balance and taste.</p>
+              <p className="text-gray-600">We remove impurities, never goodness. Our Monaco-engineered process preserves essential minerals like calcium and magnesium, then carefully re-mineralises for perfect balance and taste.</p>
             </div>
 
             {/* Maintenance */}
