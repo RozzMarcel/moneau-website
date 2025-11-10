@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const API = '/api';
 
-const Contact = ({ t, language }) => {
+const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
