@@ -42,24 +42,7 @@ const Navbar = ({ language, setLanguage, t }) => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center space-x-4">
-            {/* Language Switcher Mobile */}
-            <div className="flex space-x-1">
-              <button
-                onClick={() => setLanguage('fr')}
-                className={`px-2 py-1 text-sm rounded ${language === 'fr' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
-                style={language === 'fr' ? {backgroundColor: 'var(--primary-blue)'} : {}}
-              >
-                FR
-              </button>
-              <button
-                onClick={() => setLanguage('en')}
-                className={`px-2 py-1 text-sm rounded ${language === 'en' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}`}
-                style={language === 'en' ? {backgroundColor: 'var(--primary-blue)'} : {}}
-              >
-                EN
-              </button>
-            </div>
+          <div className="md:hidden flex items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="text-gray-700 hover:text-primary-blue"
