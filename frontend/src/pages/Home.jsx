@@ -306,18 +306,14 @@ const Home = ({ t, language }) => {
       <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="aspect-video rounded-2xl overflow-hidden shadow-2xl">
-            <div 
-              className="w-full h-full bg-cover bg-center flex items-center justify-center"
-              style={{
-                backgroundImage: `url('https://images.unsplash.com/photo-1545897398-2aba891843b6?w=1200&q=80')`
-              }}
-            >
-              <div className="w-20 h-20 rounded-full bg-white bg-opacity-90 flex items-center justify-center cursor-pointer hover:bg-opacity-100 transition-all">
-                <svg className="w-10 h-10 ml-1" style={{color: 'var(--primary-blue)'}} fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
-                </svg>
-              </div>
-            </div>
+            <iframe 
+              className="w-full h-full"
+              src="https://www.youtube.com/embed/FeXP7SxCKKE?controls=0&rel=0" 
+              title="Mon Eau Water" 
+              frameBorder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowFullScreen
+            />
           </div>
         </div>
       </section>
