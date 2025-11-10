@@ -211,7 +211,19 @@ function Budget() {
               {contractorItems.map((item) => (
                 <tr key={item.ref}>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{item.ref}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">{item.description}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                    {item.description.toLowerCase().includes('other') ? (
+                      <input
+                        type="text"
+                        className="w-full bg-gray-700 border-gray-600 rounded-lg px-3 py-1 focus:ring-monaco-bronze focus:border-monaco-bronze text-white"
+                        value={item.description}
+                        onChange={(e) => handleDescriptionChange('contractor', item.ref, e.target.value)}
+                        placeholder="Enter description"
+                      />
+                    ) : (
+                      item.description
+                    )}
+                  </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
                     <input
                       type="number"
