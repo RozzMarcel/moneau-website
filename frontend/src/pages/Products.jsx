@@ -30,9 +30,9 @@ const Products = ({ t, language }) => {
 
   const getProductImage = (category) => {
     const images = {
-      domestic: 'https://images.unsplash.com/photo-1662647344062-b0cdb1ed7227?w=800&q=80',
-      commercial: 'https://images.unsplash.com/photo-1660053156709-8e8bd69b1c19?w=800&q=80',
-      restaurant: 'https://images.unsplash.com/photo-1662647344062-b0cdb1ed7227?w=800&q=80'
+      domestic: 'https://moneau.info/wp-content/uploads/2023/05/mali-desha-OSEMvBFAIms-unsplash-scaled.jpg',
+      commercial: 'https://moneau.info/wp-content/uploads/2023/05/gabin-vallet-XUn7yMZH2yg-unsplash-scaled.jpg',
+      restaurant: 'https://moneau.info/wp-content/uploads/2023/05/rodeo-project-management-software-ONe-snuCaqQ-unsplash-scaled.jpg'
     };
     return images[category] || images.domestic;
   };
