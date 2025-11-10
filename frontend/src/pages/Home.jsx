@@ -236,12 +236,12 @@ const Home = ({ t, language }) => {
                 }}
               >
                 <div className="h-full flex flex-col justify-end p-8 text-white">
-                  <h3 className="text-3xl font-bold mb-4 lowercase">{t.categories.restaurant}</h3>
+                  <h3 className="text-3xl font-bold mb-4 lowercase">restaurant systems</h3>
                   <Link 
                     to="/products?category=restaurant"
                     className="inline-block bg-white text-blue-600 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors w-fit lowercase"
                   >
-                    {t.categories.shopButton}
+                    shop
                   </Link>
                 </div>
               </div>
