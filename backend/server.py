@@ -34,114 +34,56 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 
 # ===== MODELS =====
 
-class Project(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-    
-    id: str
-    name: str
-    description: Optional[str] = ""
-    start_date: Optional[str] = None
-    startDate: Optional[str] = None
-    duration: Optional[str] = None
-    location: Optional[str] = None
-    status: Optional[str] = "pending"
-    created_at: Optional[str] = None
-    createdAt: Optional[str] = None
-    updated_at: Optional[str] = None
-    updatedAt: Optional[str] = None
-    created_by: Optional[str] = "system"
-    createdBy: Optional[str] = "system"
-
-
-class Phase(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-    
-    id: str
-    project_id: str
-    name: str
-    description: Optional[str] = ""
-    start_date: Optional[str] = None
-    end_date: Optional[str] = None
-    status: Optional[str] = "pending"
-    progress: Optional[float] = 0
-    budget: Optional[float] = 0
-    actual_cost: Optional[float] = 0
-
-
-class Task(BaseModel):
+class Product(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    project_id: str
-    phase_id: Optional[str] = None
-    title: str
-    description: Optional[str] = ""
-    status: Optional[str] = "pending"
-    priority: Optional[str] = "medium"
-    assigned_to: Optional[str] = None
-    due_date: Optional[str] = None
-    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-    created_by: Optional[str] = "system"
-
-
-class Risk(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    project_id: str
-    title: str
-    description: Optional[str] = ""
-    category: Optional[str] = "operational"
-    probability: Optional[int] = 3
-    impact: Optional[int] = 3
-    mitigation: Optional[str] = ""
-    status: Optional[str] = "active"
-    owner: Optional[str] = None
+    name: str
+    category: str  # domestic, commercial, restaurant
+    description: str
+    features: List[str] = []
+    image_url: Optional[str] = None
+    specifications: Optional[Dict[str, Any]] = {}
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
-class Milestone(BaseModel):
+class RentalPlan(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    project_id: str
+    product_id: str
     name: str
-    description: Optional[str] = ""
-    due_date: str
-    status: Optional[str] = "pending"
-    progress: Optional[float] = 0
-
-
-class Document(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    project_id: str
-    name: str
-    category: str
-    file_path: str
-    file_size: Optional[int] = 0
-    uploaded_by: Optional[str] = "system"
-    uploaded_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-
-
-class ChatMessage(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    project_id: str
-    user_name: str
-    message: str
+    duration_months: int = 36  # 3-year contract
+    monthly_price: float
+    setup_fee: Optional[float] = 0
+    features_included: List[str] = []
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
-class User(BaseModel):
+class QuoteRequest(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
     email: str
-    name: Optional[str] = None
-    role: Optional[str] = "user"
+    phone: Optional[str] = None
+    company: Optional[str] = None
+    category: str  # domestic, commercial, restaurant
+    message: Optional[str] = ""
+    status: str = "new"
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+
+class ContactMessage(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: Optional[str] = None
+    subject: Optional[str] = ""
+    message: str
+    status: str = "new"
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
