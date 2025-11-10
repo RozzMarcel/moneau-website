@@ -17,6 +17,12 @@ function PlansRegistry({ project }: PlansRegistryProps) {
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState<{ url: string; type: string } | null>(null);
   const [editingName, setEditingName] = useState<string | null>(null);
+  const [confirmDialog, setConfirmDialog] = useState<{
+    isOpen: boolean;
+    type: 'rename' | 'delete';
+    documentId: string;
+    documentName: string;
+  } | null>(null);
 
   useEffect(() => {
     loadPlans();
