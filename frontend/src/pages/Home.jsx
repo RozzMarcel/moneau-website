@@ -259,7 +259,7 @@ const Home = ({ t, language }) => {
                 </svg>
               </div>
               <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Full of Natural Antioxidants</h3>
-              <p className="text-gray-600">Mon Eau's Monaco-developed filtration system doesn't just purify water — it enhances it. Our process ionises and mineralises each drop, creating naturally antioxidant-rich water that supports balance and wellbeing every day.</p>
+              <p className="text-gray-600">Mon Eau doesn't just filter — it enhances. Our Monaco-developed system ionises and mineralises every drop, creating naturally antioxidant-rich water that supports daily balance and wellbeing.</p>
             </div>
 
             {/* Magnesium */}
