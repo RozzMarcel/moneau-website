@@ -146,6 +146,47 @@ function PlansRegistry({ project }: PlansRegistryProps) {
     }
   };
 
+  const handleNameClick = (documentId: string) => {
+    const confirmed = window.confirm('Are you sure you wish to rename this document?');
+    if (confirmed) {
+      setTimeout(() => {
+        setEditingName(documentId);
+      }, 0);
+    }
+  };
+
+  const handleNameChange = async (documentId: string, newName: string) => {
+    try {
+      setError(null);
+
+      const response = await fetch(`/api/documents/${documentId}/rename`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ name: newName }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to rename document');
+      }
+
+      // Update local state
+      setPlans(prevPlans =>
+        prevPlans.map(plan =>
+          plan.id === documentId ? { ...plan, name: newName } : plan
+        )
+      );
+    } catch (err: any) {
+      console.error('Error renaming document:', err);
+      setError(err.message || 'Failed to rename document');
+    }
+  };
+
+  const handleNameBlur = () => {
+    setEditingName(null);
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
