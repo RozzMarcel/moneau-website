@@ -280,8 +280,8 @@ const Home = ({ t, language }) => {
                   <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd"/>
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Packed with power</h3>
-              <p className="text-gray-600">Top athletes drink our water. Why? Because it is the only water that adequately meets the hydration and mineral needs of high-level athletes.</p>
+              <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Engineered for Everyday Wellness</h3>
+              <p className="text-gray-600">Designed and perfected in Monaco, the Mon Eau system delivers the ideal balance of purity and minerals for natural hydration and comfort. Clean, refreshing, and perfectly balanced — for work, home, and hospitality.</p>
             </div>
 
             {/* Hydration */}
