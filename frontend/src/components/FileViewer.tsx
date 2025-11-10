@@ -11,8 +11,12 @@ function FileViewer({ url, type, onClose }: FileViewerProps) {
   const [error, setError] = useState<string | null>(null);
   const [content, setContent] = useState<string | null>(null);
 
-  // Ensure URL is valid before attempting to fetch or display
+  // Ensure URL is valid - accept both relative and absolute URLs
   const isValidUrl = (url: string) => {
+    if (!url) return false;
+    // Accept relative URLs starting with /
+    if (url.startsWith('/')) return true;
+    // Try parsing as absolute URL
     try {
       new URL(url);
       return true;
