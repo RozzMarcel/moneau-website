@@ -81,77 +81,70 @@ const Home = ({ t, language }) => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{color: 'var(--primary-blue)'}}>
-              {language === 'fr' ? 'Mon Eau – Pure & Minéralisée, Made in Monaco' : 'Mon Eau – Pure & Mineralised Water, Made in Monaco'}
+              Mon Eau – Pure & Mineralised Water, Made in Monaco
             </h2>
             <p className="text-2xl text-gray-600 italic">
-              {language === 'fr' ? 'L\'Essence de Monaco, Raffinée en Chaque Goutte' : 'The Essence of Monaco, Refined in Every Drop'}
+              The Essence of Monaco, Refined in Every Drop
             </p>
           </div>
 
           <div className="space-y-8 text-lg text-gray-700 leading-relaxed">
             <p>
-              {language === 'fr' 
-                ? 'Mon Eau apporte l\'art de l\'eau pure et minéralisée aux maisons, bureaux, restaurants et événements à travers Monaco. Notre technologie de filtration développée localement transforme l\'eau ordinaire en quelque chose d\'exceptionnel — pure, équilibrée et naturellement minéralisée.'
-                : 'Mon Eau brings the art of pure, mineralised water to homes, offices, restaurants, and events across Monaco. Our locally developed filtration technology transforms ordinary water into something exceptional — pure, balanced, and naturally mineralised.'}
+              Mon Eau brings the art of pure, mineralised water to homes, offices, restaurants, and events across Monaco.
+              Our locally developed filtration technology transforms ordinary water into something exceptional — pure, balanced, and naturally mineralised.
             </p>
 
             <div className="mt-12">
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Développé et Conçu à Monaco' : 'Developed and Engineered in Monaco'}
+                Developed and Engineered in Monaco
               </h3>
               <p>
-                {language === 'fr'
-                  ? 'Le processus de filtration Mon Eau a été conçu et perfectionné à Monaco. Nos ingénieurs ont créé un système qui reflète le cycle de purification naturel de la Terre — éliminant les particules indésirables et le chlore, tout en réintroduisant des minéraux soigneusement sélectionnés pour le goût et le bien-être. Chaque étape de filtration a un but, produisant une eau légère, fraîche et pleine de vie.'
-                  : 'The Mon Eau filtration process was designed and perfected in Monaco. Our engineers created a system that mirrors the Earth\'s natural purification cycle — removing unwanted particles and chlorine, while re-introducing carefully selected minerals for taste and wellbeing. Every stage of filtration has a purpose, producing water that is light, fresh, and full of life.'}
+                The Mon Eau filtration process was designed and perfected in Monaco.
+                Our engineers created a system that mirrors the Earth's natural purification cycle — removing unwanted particles and chlorine, while re-introducing carefully selected minerals for taste and wellbeing.
+                Every stage of filtration has a purpose, producing water that is light, fresh, and full of life.
               </p>
             </div>
 
             <div className="mt-12">
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'La Science, Simplifiée' : 'The Science, Simplified'}
+                The Science, Simplified
               </h3>
               <p>
-                {language === 'fr'
-                  ? 'Les systèmes Mon Eau utilisent des étapes avancées de micro-filtration et d\'équilibrage ionique pour affiner la composition de l\'eau. Chaque goutte passe par une chambre de minéralisation développée localement qui restaure des éléments essentiels comme le calcium et le magnésium, recréant la sensation et la saveur de l\'eau de source naturelle — directement de votre robinet.'
-                  : 'Mon Eau systems use advanced micro-filtration and ion-balancing stages to refine the water\'s composition. Each drop passes through a locally developed mineralisation chamber that restores essential elements like calcium and magnesium, recreating the feel and flavour of natural spring water — straight from your tap.'}
+                Mon Eau systems use advanced micro-filtration and ion-balancing stages to refine the water's composition.
+                Each drop passes through a locally developed mineralisation chamber that restores essential elements like calcium and magnesium, recreating the feel and flavour of natural spring water — straight from your tap.
               </p>
             </div>
 
             <div className="mt-12">
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Durable par Conception' : 'Sustainable by Design'}
+                Sustainable by Design
               </h3>
               <p>
-                {language === 'fr'
-                  ? 'Mon Eau est conçu pour un Monaco plus propre. En éliminant l\'eau en bouteille, nous réduisons les déchets plastiques, les émissions de transport et les besoins de stockage. Nos systèmes sont durables, économes en énergie et entièrement entretenus par notre équipe de service Monaco.'
-                  : 'Mon Eau is built for a cleaner Monaco. By eliminating bottled water, we reduce plastic waste, transport emissions, and storage needs. Our systems are long-life, energy-efficient, and fully maintained by our Monaco service team.'}
+                Mon Eau is built for a cleaner Monaco.
+                By eliminating bottled water, we reduce plastic waste, transport emissions, and storage needs.
+                Our systems are long-life, energy-efficient, and fully maintained by our Monaco service team.
               </p>
             </div>
 
             <div className="mt-12">
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Pour Chaque Espace' : 'For Every Space'}
+                For Every Space
               </h3>
               <p>
-                {language === 'fr'
-                  ? 'Que ce soit à la maison, au travail ou dans l\'hôtellerie, Mon Eau s\'adapte parfaitement. Choisissez entre des options de location ou d\'achat avec installation complète et support local.'
-                  : 'Whether at home, at work, or in hospitality, Mon Eau adapts seamlessly. Choose between rental or purchase options with full installation and local support.'}
+                Whether at home, at work, or in hospitality, Mon Eau adapts seamlessly.
+                Choose between rental or purchase options with full installation and local support.
               </p>
             </div>
 
             <div className="mt-12 text-center">
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--primary-blue)'}}>
-                {language === 'fr' ? 'Un Standard Monégasque' : 'A Monaco Standard'}
+                A Monaco Standard
               </h3>
               <p className="text-xl font-semibold">
-                {language === 'fr' 
-                  ? 'Pure. Minéralisée. Made in Monaco.'
-                  : 'Pure. Mineralised. Made in Monaco.'}
+                Pure. Mineralised. Made in Monaco.
               </p>
               <p className="mt-4">
-                {language === 'fr'
-                  ? 'Découvrez l\'eau conçue, développée et perfectionnée dans la Principauté.'
-                  : 'Experience water designed, developed, and perfected in the Principality.'}
+                Experience water designed, developed, and perfected in the Principality.
               </p>
               <div className="mt-8">
                 <Link 
@@ -159,12 +152,10 @@ const Home = ({ t, language }) => {
                   className="inline-block bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-700 transition-colors"
                   style={{backgroundColor: 'var(--primary-blue)'}}
                 >
-                  {language === 'fr' ? 'Contactez-nous' : 'Contact Us'}
+                  Contact Us
                 </Link>
                 <p className="mt-4 text-gray-600">
-                  {language === 'fr' 
-                    ? 'Pour les installations, le service ou les demandes de partenariat.'
-                    : 'For installations, service, or partnership inquiries.'}
+                  For installations, service, or partnership inquiries.
                 </p>
               </div>
             </div>
