@@ -136,9 +136,9 @@ const QuoteRequest = () => {
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
-                  <option value="domestic">{t.quote.categoryDomestic}</option>
-                  <option value="commercial">{t.quote.categoryCommercial}</option>
-                  <option value="restaurant">{t.quote.categoryRestaurant}</option>
+                  <option value="domestic">Domestic</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="restaurant">Restaurant</option>
                 </select>
               </div>
 
