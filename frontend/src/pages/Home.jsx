@@ -365,22 +365,6 @@ const Home = ({ t, language }) => {
           </div>
         </div>
       </section>
-
-      {/* Video Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="aspect-video rounded-2xl overflow-hidden shadow-2xl">
-            <iframe 
-              className="w-full h-full"
-              src="https://www.youtube.com/embed/RLn1ErhxOPo?controls=0&rel=0" 
-              title="Mon Eau Water Droplets" 
-              frameBorder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-              allowFullScreen
-            />
-          </div>
-        </div>
-      </section>
     </div>
   );
 };
