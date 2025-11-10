@@ -283,6 +283,12 @@ function PhotosRegistry({ project }: PhotosRegistryProps) {
                           >
                             <Download className="h-5 w-5" />
                           </button>
+                          <button
+                            onClick={() => handleDelete(photo)}
+                            className="text-red-500 hover:text-red-400"
+                          >
+                            <Trash2 className="h-5 w-5" />
+                          </button>
                         </div>
                       </td>
                     </tr>
