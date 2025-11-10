@@ -314,7 +314,7 @@ function PlansRegistry({ project }: PlansRegistryProps) {
                     />
                   ) : (
                     <span
-                      onClick={() => handleNameClick(plan.id)}
+                      onClick={() => handleNameClick(plan.id, plan.name)}
                       className="cursor-pointer hover:text-monaco-bronze transition-colors"
                       title="Click to rename"
                     >
