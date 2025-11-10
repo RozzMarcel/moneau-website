@@ -6,19 +6,16 @@ const Navbar = ({ language, setLanguage, t }) => {
 
   return (
     <nav className="shadow-md fixed w-full z-50 top-0" style={{
-      backgroundImage: 'url(/moneau-logo-banner.png)',
+      backgroundImage: 'url(/moneau-banner.png)',
       backgroundSize: 'cover',
-      backgroundPosition: 'center'
+      backgroundPosition: 'center',
+      backgroundColor: '#1e3a5f'
     }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          {/* Logo */}
+          {/* Logo - Empty space to allow banner to show */}
           <Link to="/" className="flex items-center">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_moneau-products/artifacts/my9sf93n_image.png" 
-              alt="Mon Eau" 
-              className="h-12 md:h-14"
-            />
+            <span className="invisible">Mon Eau</span>
           </Link>
 
           {/* Desktop Navigation */}
