@@ -350,6 +350,17 @@ function Budget() {
           </div>
         </div>
       </div>
+
+      {/* Custom Confirmation Dialog */}
+      <ConfirmDialog
+        isOpen={confirmDialog?.isOpen || false}
+        title="Project Manager"
+        message="Are you sure you wish to edit this description? This will also update the description in the Actual section."
+        onConfirm={handleConfirmEdit}
+        onCancel={handleCancelEdit}
+        confirmText="OK"
+        cancelText="Cancel"
+      />
     </div>
   );
 }
