@@ -15,6 +15,7 @@ function PlansRegistry({ project }: PlansRegistryProps) {
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState<{ url: string; type: string } | null>(null);
+  const [editingName, setEditingName] = useState<string | null>(null);
 
   useEffect(() => {
     loadPlans();
