@@ -269,8 +269,8 @@ const Home = ({ t, language }) => {
                   <path fillRule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clipRule="evenodd"/>
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Magnesium-Rich Taste</h3>
-              <p className="text-gray-600">Love great coffee? So do we. Our magnesium-balanced water extracts the finest aromas and textures from your coffee beans, giving every cup a smoother, richer flavour — right from your tap.</p>
+              <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Magnesium-Rich Flavour</h3>
+              <p className="text-gray-600">Coffee enthusiasts, this is for you. Our magnesium-balanced water unlocks the finest aromas and textures from your beans, delivering smoother, richer coffee with every brew — all from your tap.</p>
             </div>
 
             {/* Power */}
