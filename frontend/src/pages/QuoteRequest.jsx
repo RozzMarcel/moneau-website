@@ -51,8 +51,8 @@ const QuoteRequest = () => {
       {/* Header */}
       <section className="bg-gradient-to-r from-blue-600 to-blue-800 py-20 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl font-bold mb-4">{t.quote.title}</h1>
-          <p className="text-xl">{t.quote.subtitle}</p>
+          <h1 className="text-5xl font-bold mb-4">Request a Quote</h1>
+          <p className="text-xl">Fill out the form below and we will contact you quickly</p>
         </div>
       </section>
 
