@@ -192,16 +192,6 @@ function Dashboard({ project, onBack, onReset }: DashboardProps) {
 
   return (
     <div className="min-h-screen bg-gray-100">
-      {connectionError && (
-        <div className="fixed top-20 right-4 bg-red-500/10 text-red-500 p-4 rounded-lg border border-red-500/20 flex items-center shadow-lg z-50">
-          <AlertCircle className="h-5 w-5 mr-2" />
-          <div>
-            <p className="font-medium">{connectionError}</p>
-            <p className="text-sm mt-1">Retrying connection...</p>
-          </div>
-        </div>
-      )}
-
       {/* Header with Back Button */}
       <div className="bg-white border-b fixed top-0 left-0 right-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
