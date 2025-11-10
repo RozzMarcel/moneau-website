@@ -91,417 +91,107 @@ class ContactMessage(BaseModel):
 
 @api_router.get("/")
 async def root():
-    return {"message": "Project Management API", "status": "running"}
+    return {"message": "Mon Eau API", "status": "running"}
 
 
-# ----- PROJECT ROUTES -----
+# ----- PRODUCT ROUTES -----
 
-@api_router.get("/projects", response_model=List[Project])
-async def get_projects():
-    """Get all projects"""
-    projects = await db.projects.find({}, {"_id": 0}).to_list(1000)
-    return projects
-
-
-@api_router.get("/projects/{project_id}", response_model=Project)
-async def get_project(project_id: str):
-    """Get a specific project"""
-    project = await db.projects.find_one({"id": project_id}, {"_id": 0})
-    if not project:
-        raise HTTPException(status_code=404, detail="Project not found")
-    return project
+@api_router.get("/products", response_model=List[Product])
+async def get_products(category: Optional[str] = None):
+    """Get all products, optionally filtered by category"""
+    query = {"category": category} if category else {}
+    products = await db.products.find(query, {"_id": 0}).to_list(1000)
+    return products
 
 
-@api_router.post("/projects", response_model=Project)
-async def create_project(project: Project):
-    """Create or update a project"""
-    project_dict = project.model_dump()
-    
-    # Ensure timestamps
-    if not project_dict.get('created_at') and not project_dict.get('createdAt'):
-        project_dict['created_at'] = datetime.now(timezone.utc).isoformat()
-        project_dict['createdAt'] = project_dict['created_at']
-    
-    project_dict['updated_at'] = datetime.now(timezone.utc).isoformat()
-    project_dict['updatedAt'] = project_dict['updated_at']
-    
-    # Upsert the project
-    await db.projects.update_one(
-        {"id": project_dict['id']},
-        {"$set": project_dict},
-        upsert=True
-    )
-    return project
+@api_router.get("/products/{product_id}", response_model=Product)
+async def get_product(product_id: str):
+    """Get a specific product"""
+    product = await db.products.find_one({"id": product_id}, {"_id": 0})
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return product
 
 
-@api_router.put("/projects/{project_id}", response_model=Project)
-async def update_project(project_id: str, project: Project):
-    """Update a project"""
-    project_dict = project.model_dump()
-    project_dict['updated_at'] = datetime.now(timezone.utc).isoformat()
-    project_dict['updatedAt'] = project_dict['updated_at']
-    
-    result = await db.projects.update_one(
-        {"id": project_id},
-        {"$set": project_dict}
-    )
-    
-    if result.matched_count == 0:
-        raise HTTPException(status_code=404, detail="Project not found")
-    
-    return project
+@api_router.post("/products", response_model=Product)
+async def create_product(product: Product):
+    """Create a product"""
+    product_dict = product.model_dump()
+    await db.products.insert_one(product_dict)
+    return product
 
 
-@api_router.delete("/projects/{project_id}")
-async def delete_project(project_id: str):
-    """Delete a project"""
-    result = await db.projects.delete_one({"id": project_id})
-    if result.deleted_count == 0:
-        raise HTTPException(status_code=404, detail="Project not found")
-    return {"message": "Project deleted successfully"}
+# ----- RENTAL PLAN ROUTES -----
+
+@api_router.get("/rental-plans", response_model=List[RentalPlan])
+async def get_rental_plans(product_id: Optional[str] = None):
+    """Get all rental plans, optionally filtered by product"""
+    query = {"product_id": product_id} if product_id else {}
+    plans = await db.rental_plans.find(query, {"_id": 0}).to_list(1000)
+    return plans
 
 
-# ----- PHASE ROUTES -----
-
-@api_router.get("/projects/{project_id}/phases", response_model=List[Phase])
-async def get_phases(project_id: str):
-    """Get all phases for a project"""
-    phases = await db.phases.find({"project_id": project_id}, {"_id": 0}).to_list(1000)
-    return phases
-
-
-@api_router.post("/projects/{project_id}/phases", response_model=Phase)
-async def create_phase(project_id: str, phase: Phase):
-    """Create a phase"""
-    phase_dict = phase.model_dump()
-    phase_dict['project_id'] = project_id
-    await db.phases.insert_one(phase_dict)
-    return phase
+@api_router.get("/rental-plans/{plan_id}", response_model=RentalPlan)
+async def get_rental_plan(plan_id: str):
+    """Get a specific rental plan"""
+    plan = await db.rental_plans.find_one({"id": plan_id}, {"_id": 0})
+    if not plan:
+        raise HTTPException(status_code=404, detail="Rental plan not found")
+    return plan
 
 
-@api_router.put("/phases/{phase_id}", response_model=Phase)
-async def update_phase(phase_id: str, phase: Phase):
-    """Update a phase"""
-    phase_dict = phase.model_dump()
-    result = await db.phases.update_one(
-        {"id": phase_id},
-        {"$set": phase_dict}
+@api_router.post("/rental-plans", response_model=RentalPlan)
+async def create_rental_plan(plan: RentalPlan):
+    """Create a rental plan"""
+    plan_dict = plan.model_dump()
+    await db.rental_plans.insert_one(plan_dict)
+    return plan
+
+
+# ----- QUOTE REQUEST ROUTES -----
+
+@api_router.get("/quote-requests", response_model=List[QuoteRequest])
+async def get_quote_requests():
+    """Get all quote requests"""
+    requests = await db.quote_requests.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    return requests
+
+
+@api_router.post("/quote-requests", response_model=QuoteRequest)
+async def create_quote_request(quote: QuoteRequest):
+    """Submit a quote request"""
+    quote_dict = quote.model_dump()
+    await db.quote_requests.insert_one(quote_dict)
+    return quote
+
+
+@api_router.patch("/quote-requests/{quote_id}")
+async def update_quote_status(quote_id: str, data: Dict[str, str]):
+    """Update quote request status"""
+    result = await db.quote_requests.update_one(
+        {"id": quote_id},
+        {"$set": {"status": data.get("status", "new")}}
     )
     if result.matched_count == 0:
-        raise HTTPException(status_code=404, detail="Phase not found")
-    return phase
+        raise HTTPException(status_code=404, detail="Quote request not found")
+    return {"message": "Status updated"}
 
 
-# ----- TASK ROUTES -----
+# ----- CONTACT MESSAGE ROUTES -----
 
-@api_router.get("/projects/{project_id}/tasks", response_model=List[Task])
-async def get_tasks(project_id: str):
-    """Get all tasks for a project"""
-    tasks = await db.tasks.find({"project_id": project_id}, {"_id": 0}).to_list(1000)
-    return tasks
-
-
-@api_router.post("/projects/{project_id}/tasks", response_model=Task)
-async def create_task(project_id: str, task: Task):
-    """Create a task"""
-    task_dict = task.model_dump()
-    task_dict['project_id'] = project_id
-    await db.tasks.insert_one(task_dict)
-    return task
-
-
-@api_router.put("/tasks/{task_id}", response_model=Task)
-async def update_task(task_id: str, task: Task):
-    """Update a task"""
-    task_dict = task.model_dump()
-    result = await db.tasks.update_one(
-        {"id": task_id},
-        {"$set": task_dict}
-    )
-    if result.matched_count == 0:
-        raise HTTPException(status_code=404, detail="Task not found")
-    return task
-
-
-@api_router.delete("/tasks/{task_id}")
-async def delete_task(task_id: str):
-    """Delete a task"""
-    result = await db.tasks.delete_one({"id": task_id})
-    if result.deleted_count == 0:
-        raise HTTPException(status_code=404, detail="Task not found")
-    return {"message": "Task deleted successfully"}
-
-
-# ----- RISK ROUTES -----
-
-@api_router.get("/projects/{project_id}/risks", response_model=List[Risk])
-async def get_risks(project_id: str):
-    """Get all risks for a project"""
-    risks = await db.risks.find({"project_id": project_id}, {"_id": 0}).to_list(1000)
-    return risks
-
-
-@api_router.post("/projects/{project_id}/risks", response_model=Risk)
-async def create_risk(project_id: str, risk: Risk):
-    """Create a risk"""
-    risk_dict = risk.model_dump()
-    risk_dict['project_id'] = project_id
-    await db.risks.insert_one(risk_dict)
-    return risk
-
-
-@api_router.put("/risks/{risk_id}", response_model=Risk)
-async def update_risk(risk_id: str, risk: Risk):
-    """Update a risk"""
-    risk_dict = risk.model_dump()
-    result = await db.risks.update_one(
-        {"id": risk_id},
-        {"$set": risk_dict}
-    )
-    if result.matched_count == 0:
-        raise HTTPException(status_code=404, detail="Risk not found")
-    return risk
-
-
-@api_router.delete("/risks/{risk_id}")
-async def delete_risk(risk_id: str):
-    """Delete a risk"""
-    result = await db.risks.delete_one({"id": risk_id})
-    if result.deleted_count == 0:
-        raise HTTPException(status_code=404, detail="Risk not found")
-    return {"message": "Risk deleted successfully"}
-
-
-# ----- MILESTONE ROUTES -----
-
-@api_router.get("/projects/{project_id}/milestones", response_model=List[Milestone])
-async def get_milestones(project_id: str):
-    """Get all milestones for a project"""
-    milestones = await db.milestones.find({"project_id": project_id}, {"_id": 0}).to_list(1000)
-    return milestones
-
-
-@api_router.post("/projects/{project_id}/milestones", response_model=Milestone)
-async def create_milestone(project_id: str, milestone: Milestone):
-    """Create a milestone"""
-    milestone_dict = milestone.model_dump()
-    milestone_dict['project_id'] = project_id
-    await db.milestones.insert_one(milestone_dict)
-    return milestone
-
-
-@api_router.put("/milestones/{milestone_id}", response_model=Milestone)
-async def update_milestone(milestone_id: str, milestone: Milestone):
-    """Update a milestone"""
-    milestone_dict = milestone.model_dump()
-    result = await db.milestones.update_one(
-        {"id": milestone_id},
-        {"$set": milestone_dict}
-    )
-    if result.matched_count == 0:
-        raise HTTPException(status_code=404, detail="Milestone not found")
-    return milestone
-
-
-# ----- DOCUMENT/FILE ROUTES -----
-
-@api_router.get("/projects/{project_id}/documents", response_model=List[Document])
-async def get_documents(project_id: str):
-    """Get all documents for a project"""
-    documents = await db.documents.find({"project_id": project_id}, {"_id": 0}).to_list(1000)
-    return documents
-
-
-@api_router.post("/projects/{project_id}/documents/upload")
-async def upload_document(
-    project_id: str,
-    file: UploadFile = File(...),
-    category: str = Form(...)
-):
-    """Upload a document"""
-    # Create project-specific directory
-    project_dir = UPLOAD_DIR / project_id
-    project_dir.mkdir(exist_ok=True)
-    
-    # Save file
-    file_path = project_dir / file.filename
-    with open(file_path, "wb") as buffer:
-        content = await file.read()
-        buffer.write(content)
-    
-    # Create document record
-    document = Document(
-        project_id=project_id,
-        name=file.filename,
-        category=category,
-        file_path=str(file_path),
-        file_size=len(content)
-    )
-    
-    doc_dict = document.model_dump()
-    await db.documents.insert_one(doc_dict)
-    
-    return document
-
-
-@api_router.get("/documents/{document_id}/download")
-async def download_document(document_id: str):
-    """Download a document"""
-    document = await db.documents.find_one({"id": document_id}, {"_id": 0})
-    if not document:
-        raise HTTPException(status_code=404, detail="Document not found")
-    
-    file_path = Path(document['file_path'])
-    if not file_path.exists():
-        raise HTTPException(status_code=404, detail="File not found")
-    
-    return FileResponse(file_path, filename=document['name'])
-
-
-@api_router.delete("/documents/{document_id}")
-async def delete_document(document_id: str):
-    """Delete a document"""
-    document = await db.documents.find_one({"id": document_id}, {"_id": 0})
-    if not document:
-        raise HTTPException(status_code=404, detail="Document not found")
-    
-    # Delete file
-    file_path = Path(document['file_path'])
-    if file_path.exists():
-        file_path.unlink()
-    
-    # Delete record
-    await db.documents.delete_one({"id": document_id})
-    return {"message": "Document deleted successfully"}
-
-
-@api_router.patch("/documents/{document_id}/rename")
-async def rename_document(document_id: str, data: Dict[str, str]):
-    """Rename a document"""
-    document = await db.documents.find_one({"id": document_id}, {"_id": 0})
-    if not document:
-        raise HTTPException(status_code=404, detail="Document not found")
-    
-    new_name = data.get('name')
-    if not new_name:
-        raise HTTPException(status_code=400, detail="New name is required")
-    
-    # Update document name in database
-    result = await db.documents.update_one(
-        {"id": document_id},
-        {"$set": {"name": new_name}}
-    )
-    
-    if result.matched_count == 0:
-        raise HTTPException(status_code=404, detail="Document not found")
-    
-    return {"message": "Document renamed successfully", "name": new_name}
-
-
-# ----- CHAT ROUTES -----
-
-@api_router.get("/projects/{project_id}/chat", response_model=List[ChatMessage])
-async def get_chat_messages(project_id: str):
-    """Get all chat messages for a project"""
-    messages = await db.chat_messages.find(
-        {"project_id": project_id},
-        {"_id": 0}
-    ).sort("created_at", 1).to_list(1000)
+@api_router.get("/contact-messages", response_model=List[ContactMessage])
+async def get_contact_messages():
+    """Get all contact messages"""
+    messages = await db.contact_messages.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
     return messages
 
 
-@api_router.post("/projects/{project_id}/chat", response_model=ChatMessage)
-async def create_chat_message(project_id: str, message: ChatMessage):
-    """Create a chat message"""
-    message_dict = message.model_dump()
-    message_dict['project_id'] = project_id
-    await db.chat_messages.insert_one(message_dict)
-    return message
-
-
-# ----- USER/AUTH ROUTES (Simple version without real auth) -----
-
-@api_router.get("/auth/user")
-async def get_current_user():
-    """Get current user (mock)"""
-    return {
-        "id": "default-user",
-        "email": "user@example.com",
-        "name": "Default User",
-        "role": "admin"
-    }
-
-
-@api_router.post("/auth/login")
-async def login(credentials: Dict[str, str]):
-    """Login (mock)"""
-    return {
-        "user": {
-            "id": "default-user",
-            "email": credentials.get("email", "user@example.com"),
-            "name": "Default User"
-        },
-        "session": {
-            "access_token": "mock-token",
-            "refresh_token": "mock-refresh-token"
-        }
-    }
-
-
-@api_router.get("/auth/session")
-async def get_session():
-    """Get session (mock)"""
-    return {
-        "session": {
-            "access_token": "mock-token",
-            "user": {
-                "id": "default-user",
-                "email": "user@example.com"
-            }
-        }
-    }
-
-
-@api_router.get("/users", response_model=List[User])
-async def get_users():
-    """Get all users"""
-    users = await db.users.find({}, {"_id": 0}).to_list(1000)
-    if not users:
-        # Return default user if none exist
-        return [{
-            "id": "default-user",
-            "email": "user@example.com",
-            "name": "Default User",
-            "role": "admin",
-            "created_at": datetime.now(timezone.utc).isoformat()
-        }]
-    return users
-
-
-# ----- GENERIC DATA STORAGE (for any other data) -----
-
-@api_router.post("/data/{collection_name}")
-async def save_data(collection_name: str, data: Dict[str, Any]):
-    """Save arbitrary data to a collection"""
-    if 'id' not in data:
-        data['id'] = str(uuid.uuid4())
-    
-    collection = db[collection_name]
-    await collection.update_one(
-        {"id": data['id']},
-        {"$set": data},
-        upsert=True
-    )
-    return data
-
-
-@api_router.get("/data/{collection_name}")
-async def get_data(collection_name: str, project_id: Optional[str] = None):
-    """Get data from a collection"""
-    collection = db[collection_name]
-    query = {"project_id": project_id} if project_id else {}
-    data = await collection.find(query, {"_id": 0}).to_list(1000)
-    return data
+@api_router.post("/contact-messages", response_model=ContactMessage)
+async def create_contact_message(contact: ContactMessage):
+    """Submit a contact message"""
+    contact_dict = contact.model_dump()
+    await db.contact_messages.insert_one(contact_dict)
+    return contact
 
 
 # Include the router in the main app
