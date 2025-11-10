@@ -39,9 +39,9 @@ const Products = () => {
 
   const getCategoryName = (category) => {
     const names = {
-      domestic: t.categories.domestic,
-      commercial: t.categories.commercial,
-      restaurant: t.categories.restaurant
+      domestic: 'Domestic Systems',
+      commercial: 'Commercial Systems',
+      restaurant: 'Restaurant Systems'
     };
     return names[category] || category;
   };
