@@ -51,8 +51,8 @@ const Products = () => {
       {/* Header */}
       <section className="bg-gradient-to-r from-blue-600 to-blue-800 py-20 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl font-bold mb-4 lowercase">{t.nav.products}</h1>
-          <p className="text-xl lowercase">{t.categories.title}</p>
+          <h1 className="text-5xl font-bold mb-4 lowercase">products</h1>
+          <p className="text-xl lowercase">water distribution systems</p>
         </div>
       </section>
 
