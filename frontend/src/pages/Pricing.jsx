@@ -4,7 +4,7 @@ import axios from 'axios';
 
 const API = '/api';
 
-const Pricing = ({ t, language }) => {
+const Pricing = () => {
   const [plans, setPlans] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
