@@ -292,7 +292,7 @@ const Home = ({ t, language }) => {
                 </svg>
               </div>
               <h3 className="text-2xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>Naturally Alkaline Hydration</h3>
-              <p className="text-gray-600">Mon Eau water maintains an ideal alkaline pH, improving absorption and hydration efficiency. Each litre hydrates more effectively than regular tap water, helping you feel revitalised and refreshed.</p>
+              <p className="text-gray-600">Mon Eau maintains an ideal alkaline pH for superior absorption and hydration. Each litre works harder than ordinary tap water — leaving you feeling revitalised and naturally refreshed.</p>
             </div>
 
             {/* Filtered */}
