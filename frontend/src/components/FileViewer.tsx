@@ -76,7 +76,7 @@ function FileViewer({ url, type, onClose }: FileViewerProps) {
         <div className="h-full flex items-center justify-center bg-gray-800 rounded-lg">
           {isValidUrl(url) ? (
             <img 
-              src={url} 
+              src={getAbsoluteUrl(url)} 
               alt="Preview" 
               className="max-h-full max-w-full object-contain"
               onError={() => setError('Failed to load image')}
@@ -91,7 +91,7 @@ function FileViewer({ url, type, onClose }: FileViewerProps) {
     if (type.includes('application/pdf')) {
       return (
         <iframe
-          src={isValidUrl(url) ? `${url}#toolbar=0` : 'about:blank'}
+          src={isValidUrl(url) ? `${getAbsoluteUrl(url)}#toolbar=0` : 'about:blank'}
           className="w-full h-full rounded-lg"
           title="PDF Preview"
           onError={() => setError('Failed to load PDF')}
