@@ -138,10 +138,10 @@ const Home = ({ t, language }) => {
                 A Monaco Standard
               </h3>
               <p className="text-xl font-semibold">
-                Pure. Mineralised. Made in Monaco.
+                Pure. Mineralised. Engineered in Monaco.
               </p>
               <p className="mt-4">
-                Experience water designed, developed, and perfected in the Principality.
+                Experience water designed, developed, and perfected in the Principality — for those who value wellness, quality, and local excellence.
               </p>
               <div className="mt-8">
                 <Link 
