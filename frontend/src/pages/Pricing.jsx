@@ -91,16 +91,16 @@ const Pricing = () => {
                             <span className="text-5xl font-bold" style={{color: 'var(--primary-blue)'}}>
                               {plan.monthly_price}
                             </span>
-                            <span className="text-xl text-gray-600">{t.pricing.perMonth}</span>
+                            <span className="text-xl text-gray-600">€/month</span>
                           </div>
                           {plan.setup_fee > 0 && (
                             <p className="text-gray-600 mb-6">
-                              {t.pricing.setupFee}: <span className="font-semibold">&euro;{plan.setup_fee}</span>
+                              Setup fee: <span className="font-semibold">&euro;{plan.setup_fee}</span>
                             </p>
                           )}
                           <div className="mb-8">
                             <h4 className="font-semibold mb-3" style={{color: 'var(--primary-blue)'}}>
-                              {t.pricing.features}:
+                              Included:
                             </h4>
                             <ul className="space-y-2">
                               {plan.features_included.map((feature, idx) => (
