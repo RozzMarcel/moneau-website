@@ -10,6 +10,11 @@ function Budget() {
   const [professionalItems, setProfessionalItems] = useState<BudgetItem[]>(professionalBudget);
   const [contractorItems, setContractorItems] = useState<BudgetItem[]>(contractorBudget);
   const [editingDescription, setEditingDescription] = useState<{type: string, ref: string} | null>(null);
+  const [confirmDialog, setConfirmDialog] = useState<{
+    isOpen: boolean;
+    type: 'professional' | 'contractor';
+    ref: string;
+  } | null>(null);
   const setFinancialSummary = useProjectStore(state => state.setFinancialSummary); 
   
   // Load saved data on component mount
