@@ -192,16 +192,24 @@ function Budget() {
                 <tr key={item.ref}>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{item.ref}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                    {item.description.toLowerCase().includes('other') ? (
+                    {editingDescription?.type === 'professional' && editingDescription?.ref === item.ref ? (
                       <input
                         type="text"
                         className="w-full bg-gray-700 border-gray-600 rounded-lg px-3 py-1 focus:ring-monaco-bronze focus:border-monaco-bronze text-white"
                         value={item.description}
                         onChange={(e) => handleDescriptionChange('professional', item.ref, e.target.value)}
+                        onBlur={handleDescriptionBlur}
+                        autoFocus
                         placeholder="Enter description"
                       />
                     ) : (
-                      item.description
+                      <span 
+                        onClick={() => handleDescriptionClick('professional', item.ref)}
+                        className="cursor-pointer hover:text-monaco-bronze transition-colors"
+                        title="Click to edit description"
+                      >
+                        {item.description}
+                      </span>
                     )}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
