@@ -3,6 +3,7 @@ import { Receipt, Building2 } from 'lucide-react';
 import { professionalBudget, contractorBudget, professionalActual, contractorActual } from '../data/financial';
 import { BudgetItem, ActualItem } from '../types/financial';
 import { useProjectStore } from '../lib/store';
+import ConfirmDialog from './ConfirmDialog';
 
 function Budget() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
