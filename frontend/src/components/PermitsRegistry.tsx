@@ -33,23 +33,20 @@ function PermitsRegistry({ project }: PermitsRegistryProps) {
       setLoading(true);
       setError(null);
 
-      const { data, error: queryError } = await supabase
-        .from('document_registry')
-        .select('id, name, metadata, uploaded_at, storage_path, type')
-        .eq('project_id', project.id)
-        .eq('section', 'permits')
-        .order('uploaded_at', { ascending: false });
-
-      if (queryError) throw queryError;
+      const response = await fetch(`/api/projects/${project.id}/documents`);
+      if (!response.ok) throw new Error('Failed to load documents');
+      
+      const documents = await response.json();
+      const permitDocs = documents.filter((doc: any) => doc.category === 'permits');
       
       // Map the data to match PermitDocument type
-      const mappedData: PermitDocument[] = (data || []).map(item => ({
+      const mappedData: PermitDocument[] = permitDocs.map((item: any) => ({
         id: item.id,
         name: item.name,
-        description: item.metadata?.description || '',
+        description: '',
         uploaded_at: item.uploaded_at,
-        storage_path: item.storage_path,
-        type: item.type
+        storage_path: item.file_path,
+        type: 'application/pdf'
       }));
 
       setPermits(mappedData);
