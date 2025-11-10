@@ -51,8 +51,8 @@ const Pricing = () => {
       {/* Header */}
       <section className="bg-gradient-to-r from-blue-600 to-blue-800 py-20 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl font-bold mb-4">{t.pricing.title}</h1>
-          <p className="text-xl">{t.pricing.subtitle}</p>
+          <h1 className="text-5xl font-bold mb-4">Our Rental Rates</h1>
+          <p className="text-xl">3-year contracts with maintenance included</p>
         </div>
       </section>
 
