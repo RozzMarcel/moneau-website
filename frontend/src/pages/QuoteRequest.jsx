@@ -64,7 +64,7 @@ const QuoteRequest = () => {
               {/* Name */}
               <div>
                 <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.quote.name} *
+                  Full name *
                 </label>
                 <input
                   type="text"
@@ -80,7 +80,7 @@ const QuoteRequest = () => {
               {/* Email */}
               <div>
                 <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.quote.email} *
+                  Email *
                 </label>
                 <input
                   type="email"
@@ -96,7 +96,7 @@ const QuoteRequest = () => {
               {/* Phone */}
               <div>
                 <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.quote.phone}
+                  Phone
                 </label>
                 <input
                   type="tel"
@@ -111,7 +111,7 @@ const QuoteRequest = () => {
               {/* Company */}
               <div>
                 <label htmlFor="company" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.quote.company}
+                  Company (optional)
                 </label>
                 <input
                   type="text"
@@ -126,7 +126,7 @@ const QuoteRequest = () => {
               {/* Category */}
               <div>
                 <label htmlFor="category" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.quote.category} *
+                  System type *
                 </label>
                 <select
                   id="category"
@@ -145,7 +145,7 @@ const QuoteRequest = () => {
               {/* Message */}
               <div>
                 <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.quote.message}
+                  Message (optional)
                 </label>
                 <textarea
                   id="message"
