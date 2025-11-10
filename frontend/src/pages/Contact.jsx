@@ -28,7 +28,7 @@ const Contact = () => {
 
     try {
       await axios.post(`${API}/contact-messages`, formData);
-      setStatus({ type: 'success', message: t.contact.success });
+      setStatus({ type: 'success', message: 'Message sent successfully!' });
       setFormData({
         name: '',
         email: '',
