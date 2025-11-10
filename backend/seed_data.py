@@ -37,7 +37,7 @@ async def seed_products():
                 "power": "220V",
                 "temperature_range": "4-15°C"
             },
-            "image_url": ""
+            "image_url": "https://www.blupura.com/wp-content/uploads/2023/07/hp-tabs-1.png"
         },
         {
             "id": str(uuid.uuid4()),
@@ -57,7 +57,7 @@ async def seed_products():
                 "power": "220V",
                 "temperature_range": "4-95°C"
             },
-            "image_url": ""
+            "image_url": "https://www.blupura.com/wp-content/uploads/2023/10/rebel_banner_mobile.png"
         },
         # Commercial Systems
         {
