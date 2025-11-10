@@ -215,10 +215,10 @@ const QuoteRequest = () => {
                 </svg>
               </div>
               <h3 className="font-semibold mb-2" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Devis personnalisé' : 'Personalized quote'}
+                Personalized quote
               </h3>
               <p className="text-sm text-gray-600">
-                {language === 'fr' ? 'Adapté à vos besoins spécifiques' : 'Adapted to your specific needs'}
+                Adapted to your specific needs
               </p>
             </div>
             <div className="bg-white rounded-lg p-6 shadow-md text-center">
@@ -228,10 +228,10 @@ const QuoteRequest = () => {
                 </svg>
               </div>
               <h3 className="font-semibold mb-2" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Sans engagement' : 'No obligation'}
+                No obligation
               </h3>
               <p className="text-sm text-gray-600">
-                {language === 'fr' ? 'Gratuit et sans obligation' : 'Free and without obligation'}
+                Free and without obligation
               </p>
             </div>
           </div>
