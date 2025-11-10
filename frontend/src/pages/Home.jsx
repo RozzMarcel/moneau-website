@@ -95,7 +95,7 @@ const Home = ({ t, language }) => {
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>
                 Developed and Engineered in Monaco
               </h3>
-              <p>
+              <p className="text-justify">
                 The Mon Eau system was created entirely in Monaco by engineers who studied nature's own purification cycle.
                 Our process removes unwanted particles, chlorine, and contaminants, then reintroduces carefully selected minerals for optimal taste and wellness.
                 Every filtration stage serves a purpose — delivering water that is light, fresh, and alive with natural goodness.
@@ -106,7 +106,7 @@ const Home = ({ t, language }) => {
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>
                 The Science, Simplified
               </h3>
-              <p>
+              <p className="text-justify">
                 Mon Eau systems combine advanced micro-filtration with precision ion-balancing technology.
                 Each drop passes through our locally developed mineralisation chamber, where essential elements like calcium and magnesium are restored — recreating the purity and flavour of natural spring water, delivered straight from your tap.
               </p>
@@ -116,7 +116,7 @@ const Home = ({ t, language }) => {
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>
                 Sustainable by Design
               </h3>
-              <p>
+              <p className="text-justify">
                 Mon Eau is built for a cleaner Monaco.
                 By eliminating bottled water, we reduce plastic waste, transport emissions, and storage needs.
                 Our systems are long-life, energy-efficient, and fully maintained by our Monaco service team.
@@ -127,7 +127,7 @@ const Home = ({ t, language }) => {
               <h3 className="text-3xl font-bold mb-4" style={{color: 'var(--dark-blue)'}}>
                 For Every Space
               </h3>
-              <p>
+              <p className="text-justify">
                 Whether at home, at work, or in hospitality, Mon Eau adapts seamlessly.
                 Choose between rental or purchase options with full installation and local support.
               </p>
