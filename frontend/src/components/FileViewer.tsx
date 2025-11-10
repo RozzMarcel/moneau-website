@@ -164,16 +164,26 @@ function FileViewer({ url, type, onClose }: FileViewerProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-gray-900 rounded-xl w-full max-w-5xl h-[80vh] p-6 relative">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={onClose}>
+      <div className="bg-gray-900 rounded-xl w-full max-w-5xl h-[80vh] p-6 relative" onClick={(e) => e.stopPropagation()}>
+        {/* Close button - X icon */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-white"
+          className="absolute top-4 right-4 z-10 p-2 bg-gray-800 hover:bg-gray-700 rounded-full text-white transition-colors"
+          title="Close"
         >
-          <X className="h-5 w-5" />
+          <X className="h-6 w-6" />
         </button>
 
-        <div className="h-full">
+        {/* Close button - Text */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 left-4 z-10 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-white transition-colors"
+        >
+          Close
+        </button>
+
+        <div className="h-full mt-12">
           {renderContent()}
         </div>
       </div>
