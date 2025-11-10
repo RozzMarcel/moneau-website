@@ -63,29 +63,15 @@ function Dashboard({ project, onBack, onReset }: DashboardProps) {
 
   const checkConnection = async () => {
     try {
-      const connected = await testConnection();
-      
-      // Check if Supabase is configured
-      if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-        setConnectionError('Supabase not configured. Please click "Connect to Supabase" to set up your database.');
-        setIsConnected(false);
-        setIsLoading(false);
-        return;
-      }
-      
-      setIsConnected(connected);
-      if (!connected) {
-        setConnectionError('Unable to connect to Supabase. Please check your configuration or click "Connect to Supabase" to set up a new project.');
-        setIsLoading(false);
-        return;
-      }
+      // Using local API now, no connection check needed
+      setIsConnected(true);
       setConnectionError(null);
       await Promise.all([
         loadScheduleMetrics(),
         loadMilestones()
       ]);
     } catch (err) {
-      setConnectionError('Connection error: ' + (err as Error).message);
+      console.error('Error loading data:', err);
     } finally {
       setIsLoading(false);
     }
