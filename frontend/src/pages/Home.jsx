@@ -87,8 +87,8 @@ const Home = ({ t, language }) => {
 
           <div className="space-y-8 text-lg text-gray-700 leading-relaxed">
             <p>
-              Mon Eau brings the art of pure, mineralised water to homes, offices, restaurants, and events across Monaco.
-              Our locally developed filtration technology transforms ordinary water into something exceptional — pure, balanced, and naturally mineralised.
+              Mon Eau delivers the art of pure, mineralised water to homes, offices, restaurants, and events throughout Monaco.
+              Our filtration technology — designed, developed, and perfected locally — transforms ordinary tap water into something extraordinary: pure, balanced, and naturally enriched.
             </p>
 
             <div className="mt-12">
@@ -96,9 +96,9 @@ const Home = ({ t, language }) => {
                 Developed and Engineered in Monaco
               </h3>
               <p>
-                The Mon Eau filtration process was designed and perfected in Monaco.
-                Our engineers created a system that mirrors the Earth's natural purification cycle — removing unwanted particles and chlorine, while re-introducing carefully selected minerals for taste and wellbeing.
-                Every stage of filtration has a purpose, producing water that is light, fresh, and full of life.
+                The Mon Eau system was created entirely in Monaco by engineers who studied nature's own purification cycle.
+                Our process removes unwanted particles, chlorine, and contaminants, then reintroduces carefully selected minerals for optimal taste and wellness.
+                Every filtration stage serves a purpose — delivering water that is light, fresh, and alive with natural goodness.
               </p>
             </div>
 
@@ -107,8 +107,8 @@ const Home = ({ t, language }) => {
                 The Science, Simplified
               </h3>
               <p>
-                Mon Eau systems use advanced micro-filtration and ion-balancing stages to refine the water's composition.
-                Each drop passes through a locally developed mineralisation chamber that restores essential elements like calcium and magnesium, recreating the feel and flavour of natural spring water — straight from your tap.
+                Mon Eau systems combine advanced micro-filtration with precision ion-balancing technology.
+                Each drop passes through our locally developed mineralisation chamber, where essential elements like calcium and magnesium are restored — recreating the purity and flavour of natural spring water, delivered straight from your tap.
               </p>
             </div>
 
