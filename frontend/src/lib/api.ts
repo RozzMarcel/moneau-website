@@ -1,5 +1,5 @@
 // API client to replace Supabase
-const API_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001/api';
+const API_URL = import.meta.env.VITE_BACKEND_URL || '/api';
 
 class APIClient {
   private baseURL: string;
