@@ -69,7 +69,7 @@ const Products = () => {
               }`}
               style={selectedCategory === 'all' ? {backgroundColor: 'var(--primary-blue)'} : {}}
             >
-              {language === 'fr' ? 'Tous' : 'All'}
+              All
             </button>
             <button
               onClick={() => setSelectedCategory('domestic')}
@@ -80,7 +80,7 @@ const Products = () => {
               }`}
               style={selectedCategory === 'domestic' ? {backgroundColor: 'var(--primary-blue)'} : {}}
             >
-              {t.categories.domestic}
+              domestic systems
             </button>
             <button
               onClick={() => setSelectedCategory('commercial')}
@@ -91,7 +91,7 @@ const Products = () => {
               }`}
               style={selectedCategory === 'commercial' ? {backgroundColor: 'var(--primary-blue)'} : {}}
             >
-              {t.categories.commercial}
+              commercial systems
             </button>
             <button
               onClick={() => setSelectedCategory('restaurant')}
@@ -102,7 +102,7 @@ const Products = () => {
               }`}
               style={selectedCategory === 'restaurant' ? {backgroundColor: 'var(--primary-blue)'} : {}}
             >
-              {t.categories.restaurant}
+              restaurant systems
             </button>
           </div>
         </div>
