@@ -78,7 +78,7 @@ async def seed_products():
                 "power": "220V",
                 "users": "20-50 personnes"
             },
-            "image_url": ""
+            "image_url": "https://www.blupura.com/wp-content/uploads/2023/07/hp-tabs-2.png"
         },
         {
             "id": str(uuid.uuid4()),
@@ -98,7 +98,7 @@ async def seed_products():
                 "power": "380V",
                 "users": "50-100 personnes"
             },
-            "image_url": ""
+            "image_url": "https://www.blupura.com/wp-content/uploads/2025/03/T-FLOW-6.jpg"
         },
         # Restaurant Systems
         {
