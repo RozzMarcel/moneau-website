@@ -149,12 +149,10 @@ const Pricing = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-bold mb-2" style={{color: 'var(--dark-blue)'}}>
-                {language === 'fr' ? 'Installation professionnelle' : 'Professional installation'}
+                Professional installation
               </h3>
               <p className="text-gray-600">
-                {language === 'fr' 
-                  ? 'Notre équipe expérimentée installe votre système rapidement et efficacement'
-                  : 'Our experienced team installs your system quickly and efficiently'}
+                Our experienced team installs your system quickly and efficiently
               </p>
             </div>
             <div className="text-center">
