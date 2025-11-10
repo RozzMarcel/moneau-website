@@ -8,6 +8,7 @@ function Budget() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [professionalItems, setProfessionalItems] = useState<BudgetItem[]>(professionalBudget);
   const [contractorItems, setContractorItems] = useState<BudgetItem[]>(contractorBudget);
+  const [editingDescription, setEditingDescription] = useState<{type: string, ref: string} | null>(null);
   const setFinancialSummary = useProjectStore(state => state.setFinancialSummary); 
   
   // Load saved data on component mount
