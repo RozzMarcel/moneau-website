@@ -433,6 +433,29 @@ async def delete_document(document_id: str):
     return {"message": "Document deleted successfully"}
 
 
+@api_router.patch("/documents/{document_id}/rename")
+async def rename_document(document_id: str, data: Dict[str, str]):
+    """Rename a document"""
+    document = await db.documents.find_one({"id": document_id}, {"_id": 0})
+    if not document:
+        raise HTTPException(status_code=404, detail="Document not found")
+    
+    new_name = data.get('name')
+    if not new_name:
+        raise HTTPException(status_code=400, detail="New name is required")
+    
+    # Update document name in database
+    result = await db.documents.update_one(
+        {"id": document_id},
+        {"$set": {"name": new_name}}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Document not found")
+    
+    return {"message": "Document renamed successfully", "name": new_name}
+
+
 # ----- CHAT ROUTES -----
 
 @api_router.get("/projects/{project_id}/chat", response_model=List[ChatMessage])
