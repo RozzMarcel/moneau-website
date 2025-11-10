@@ -235,29 +235,26 @@ function Admin() {
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         {sections.map(item => (
           <button
             key={item.id}
             onClick={() => setActiveSection(item.id)}
             className={`
-              relative p-6 rounded-lg border transition-all duration-200 text-left group
+              relative p-4 rounded-lg border transition-all duration-200 text-left group
               ${activeSection === item.id
                 ? 'border-monaco-bronze bg-monaco-bronze/10'
                 : 'border-gray-700 hover:border-gray-600'
               }
             `}
           >
-            <div className="flex flex-col space-y-4">
-              <div className={`p-3 rounded-lg ${item.color} w-fit transition-colors group-hover:bg-opacity-20`}>
+            <div className="flex items-start space-x-3">
+              <div className={`p-2 rounded-lg ${item.color} transition-colors group-hover:bg-opacity-20 flex-shrink-0`}>
                 <item.icon className="h-5 w-5" />
               </div>
-              <div>
-                <h3 className="text-white text-lg font-medium">{item.name}</h3>
-                <p className="text-sm text-gray-400 mt-2">{item.description}</p>
-              </div>
-              <div className="flex items-center justify-end mt-4">
-                <ChevronRight className="h-5 w-5 text-gray-500 group-hover:text-monaco-bronze transition-colors" />
+              <div className="flex-1 min-w-0">
+                <h3 className="text-white text-sm font-medium truncate">{item.name}</h3>
+                <p className="text-xs text-gray-400 mt-1 line-clamp-2">{item.description}</p>
               </div>
             </div>
           </button>
