@@ -55,9 +55,6 @@ const Home = ({ t, language }) => {
         }}
       >
         <div className="text-center text-white px-4 max-w-4xl">
-          <h1 className="text-6xl md:text-8xl font-bold mb-2 uppercase tracking-wider">MON EAU</h1>
-          <p className="text-2xl md:text-3xl mb-8 font-light">Made in Monaco</p>
-          
           <h2 className="text-4xl md:text-5xl font-light mb-4 lowercase">pure & enriched</h2>
           <h2 className="text-3xl md:text-4xl font-light mb-12 lowercase">water distribution systems</h2>
           
