@@ -216,7 +216,7 @@ const Home = ({ t, language }) => {
               <div 
                 className="h-96 bg-cover bg-center"
                 style={{
-                  backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 119, 190, 0.7)), url('https://moneau.info/wp-content/uploads/2023/05/rodeo-project-management-software-ONe-snuCaqQ-unsplash-scaled.jpg')`
+                  backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 119, 190, 0.3)), url('https://moneau.info/wp-content/uploads/2023/05/rodeo-project-management-software-ONe-snuCaqQ-unsplash-scaled.jpg')`
                 }}
               >
                 <div className="h-full flex flex-col justify-end p-8 text-white">
