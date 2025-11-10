@@ -357,8 +357,8 @@ const Home = ({ t, language }) => {
           <div className="aspect-video rounded-2xl overflow-hidden shadow-2xl">
             <iframe 
               className="w-full h-full"
-              src="https://www.youtube.com/embed/FeXP7SxCKKE?controls=0&rel=0" 
-              title="Mon Eau Water" 
+              src="https://www.youtube.com/embed/RLn1ErhxOPo?controls=0&rel=0" 
+              title="Mon Eau Water Droplets" 
               frameBorder="0" 
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
               allowFullScreen
