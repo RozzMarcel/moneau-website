@@ -78,7 +78,7 @@ const Contact = () => {
               {/* Email */}
               <div>
                 <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.contact.email} *
+                  Email *
                 </label>
                 <input
                   type="email"
@@ -94,7 +94,7 @@ const Contact = () => {
               {/* Phone */}
               <div>
                 <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.contact.phone}
+                  Phone
                 </label>
                 <input
                   type="tel"
@@ -109,7 +109,7 @@ const Contact = () => {
               {/* Subject */}
               <div>
                 <label htmlFor="subject" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.contact.subject}
+                  Subject
                 </label>
                 <input
                   type="text"
@@ -124,7 +124,7 @@ const Contact = () => {
               {/* Message */}
               <div>
                 <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.contact.message} *
+                  Message *
                 </label>
                 <textarea
                   id="message"
