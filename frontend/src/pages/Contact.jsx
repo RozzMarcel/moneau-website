@@ -62,7 +62,7 @@ const Contact = () => {
               {/* Name */}
               <div>
                 <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
-                  {t.contact.name} *
+                  Name *
                 </label>
                 <input
                   type="text"
