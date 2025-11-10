@@ -119,15 +119,10 @@ function PermitsRegistry({ project }: PermitsRegistryProps) {
     try {
       setError(null);
       
-      const { data, error } = await supabase.storage
-        .from('user-uploads')
-        .createSignedUrl(permit.storage_path, 3600);
-
-      if (error) throw error;
-      if (!data?.signedUrl) throw new Error('No signed URL received');
-
-      // Download the file using the signed URL
-      const response = await fetch(data.signedUrl);
+      // Download from local API
+      const response = await fetch(`/api/documents/${permit.id}/download`);
+      if (!response.ok) throw new Error('Download failed');
+      
       const blob = await response.blob();
       
       const url = URL.createObjectURL(blob);
