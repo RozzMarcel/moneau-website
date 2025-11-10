@@ -55,24 +55,23 @@ const Home = ({ t, language }) => {
         }}
       >
         <div className="text-center text-white px-4 max-w-4xl">
-          <h1 className="text-5xl md:text-7xl font-bold mb-4 lowercase">{t.hero.title}</h1>
-          <h2 className="text-3xl md:text-5xl font-light mb-8 lowercase">{t.hero.subtitle}</h2>
+          <h1 className="text-6xl md:text-8xl font-bold mb-2 uppercase tracking-wider">MON EAU</h1>
+          <p className="text-2xl md:text-3xl mb-8 font-light">Made in Monaco</p>
+          
+          <h2 className="text-4xl md:text-5xl font-light mb-4 lowercase">pure & enriched</h2>
+          <h2 className="text-3xl md:text-4xl font-light mb-12 lowercase">water distribution systems</h2>
           
           <div className="space-y-3 mb-12">
-            <p className="text-xl md:text-2xl lowercase">{t.hero.feature1}</p>
-            <p className="text-xl md:text-2xl lowercase">{t.hero.feature2}</p>
-            <p className="text-xl md:text-2xl lowercase">{t.hero.feature3}</p>
+            <p className="text-xl md:text-2xl lowercase">99.9% impurities removed</p>
+            <p className="text-xl md:text-2xl lowercase">rich in magnesium</p>
+            <p className="text-xl md:text-2xl lowercase">rich in nutrients & antioxidants</p>
           </div>
-
-          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 leading-relaxed">
-            {t.hero.description}
-          </p>
 
           <Link 
             to="/quote" 
             className="inline-block bg-white text-blue-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors"
           >
-            {t.nav.quote}
+            Request Quote
           </Link>
         </div>
       </section>
