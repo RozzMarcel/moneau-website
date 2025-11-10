@@ -122,7 +122,7 @@ const Pricing = () => {
                             }`}
                             style={plan.name.includes('Premium') ? {backgroundColor: 'var(--primary-blue)'} : {}}
                           >
-                            {t.pricing.selectPlan}
+                            Select this plan
                           </Link>
                         </div>
                       </div>
