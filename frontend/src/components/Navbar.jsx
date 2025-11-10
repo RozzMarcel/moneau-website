@@ -60,18 +60,18 @@ const Navbar = ({ language, setLanguage, t }) => {
 
       {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t">
+        <div className="md:hidden bg-gray-800 border-t border-gray-700">
           <div className="px-4 pt-2 pb-4 space-y-2">
-            <Link to="/" className="block py-2 text-gray-700 hover:text-primary-blue" onClick={() => setMobileMenuOpen(false)}>
+            <Link to="/" className="block py-2 text-white hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>
               Home
             </Link>
-            <Link to="/products" className="block py-2 text-gray-700 hover:text-primary-blue" onClick={() => setMobileMenuOpen(false)}>
+            <Link to="/products" className="block py-2 text-white hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>
               Products
             </Link>
-            <Link to="/pricing" className="block py-2 text-gray-700 hover:text-primary-blue" onClick={() => setMobileMenuOpen(false)}>
+            <Link to="/pricing" className="block py-2 text-white hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>
               Pricing
             </Link>
-            <Link to="/contact" className="block py-2 text-gray-700 hover:text-primary-blue" onClick={() => setMobileMenuOpen(false)}>
+            <Link to="/contact" className="block py-2 text-white hover:text-blue-400" onClick={() => setMobileMenuOpen(false)}>
               Contact
             </Link>
             <Link 
