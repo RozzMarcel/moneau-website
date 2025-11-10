@@ -47,42 +47,29 @@ function PlansRegistry({ project }: PlansRegistryProps) {
 
     try {
       for (const file of acceptedFiles) {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) {
-          setError('Please sign in first');
-          return;
+        // Upload to our local API
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('category', 'plans');
+
+        const response = await fetch(`/api/projects/${project.id}/documents/upload`, {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error('Upload failed');
         }
 
-        const result = await uploadFileToCategory(file, 'plans', project.id);
-
-        // Save to document registry
-        const { error: registryError } = await supabase
-          .from('document_registry')
-          .insert({
-            project_id: project.id,
-            section: 'plans',
-            name: file.name,
-            type: file.type,
-            size: file.size,
-            storage_path: result.path,
-            uploaded_by: session.user?.email || 'unknown',
-            metadata: {
-              description: ''
-            }
-          });
-
-        if (registryError) {
-          console.error('Registry error:', registryError);
-          setError(`Registry error: ${registryError.message}`);
-          return;
-        }
+        const data = await response.json();
+        console.log('Upload successful:', data);
       }
 
-      await loadPlans();
+      setUploading(false);
+      loadPlans();
     } catch (err: any) {
       console.error('Upload error:', err);
       setError(err.message || 'Upload failed');
-    } finally {
       setUploading(false);
     }
   }, [project.id]);
