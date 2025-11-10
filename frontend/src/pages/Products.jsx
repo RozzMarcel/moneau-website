@@ -117,7 +117,7 @@ const Products = () => {
             </div>
           ) : products.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-xl text-gray-600">{language === 'fr' ? 'Aucun produit trouvé' : 'No products found'}</p>
+              <p className="text-xl text-gray-600">No products found</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
