@@ -55,13 +55,13 @@ const Home = ({ t, language }) => {
         }}
       >
         <div className="text-center text-white px-4 max-w-4xl">
-          <h2 className="text-4xl md:text-5xl font-light mb-4 lowercase">pure & enriched</h2>
-          <h2 className="text-3xl md:text-4xl font-light mb-12 lowercase">water distribution systems</h2>
+          <h2 className="text-4xl md:text-5xl font-light mb-4 lowercase">pure & mineralised water</h2>
+          <h2 className="text-2xl md:text-3xl font-light mb-12 lowercase">designed and made in monaco</h2>
           
           <div className="space-y-3 mb-12">
-            <p className="text-xl md:text-2xl lowercase">99.9% impurities removed</p>
-            <p className="text-xl md:text-2xl lowercase">rich in magnesium</p>
-            <p className="text-xl md:text-2xl lowercase">rich in nutrients & antioxidants</p>
+            <p className="text-xl md:text-2xl">99.9% of impurities removed</p>
+            <p className="text-xl md:text-2xl">naturally rich in magnesium</p>
+            <p className="text-xl md:text-2xl">enhanced with essential minerals</p>
           </div>
 
           <Link 
