@@ -257,7 +257,41 @@ function PlansRegistry({ project }: PlansRegistryProps) {
                   {`P${String(index + 1).padStart(3, '0')}`}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-white">
-                  {plan.name}
+                  {editingName === plan.id ? (
+                    <input
+                      type="text"
+                      className="w-full bg-gray-700 border border-monaco-bronze rounded-lg px-3 py-1 focus:ring-2 focus:ring-monaco-bronze focus:border-monaco-bronze text-white"
+                      value={plan.name}
+                      onChange={(e) => {
+                        const newName = e.target.value;
+                        setPlans(prevPlans =>
+                          prevPlans.map(p =>
+                            p.id === plan.id ? { ...p, name: newName } : p
+                          )
+                        );
+                      }}
+                      onBlur={() => {
+                        handleNameChange(plan.id, plan.name);
+                        handleNameBlur();
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          handleNameChange(plan.id, plan.name);
+                          handleNameBlur();
+                        }
+                        if (e.key === 'Escape') handleNameBlur();
+                      }}
+                      autoFocus
+                    />
+                  ) : (
+                    <span
+                      onClick={() => handleNameClick(plan.id)}
+                      className="cursor-pointer hover:text-monaco-bronze transition-colors"
+                      title="Click to rename"
+                    >
+                      {plan.name}
+                    </span>
+                  )}
                 </td>
                 <td className="px-6 py-4 text-sm text-gray-300">
                   {plan.metadata?.description || '-'}
