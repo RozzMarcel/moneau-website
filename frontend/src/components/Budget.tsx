@@ -75,22 +75,55 @@ function Budget() {
     setFinancialSummary(summary);
   }, [professionalItems, contractorItems, setFinancialSummary]);
 
+  const handleDescriptionClick = (type: 'professional' | 'contractor', ref: string) => {
+    const confirmed = window.confirm('Are you sure you wish to edit this description? This will also update the description in the Actual section.');
+    if (confirmed) {
+      setEditingDescription({ type, ref });
+    }
+  };
+
   const handleDescriptionChange = (type: 'professional' | 'contractor', ref: string, value: string) => {
     setHasUnsavedChanges(true);
     
     if (type === 'professional') {
+      // Update Budget
       setProfessionalItems(prevItems =>
         prevItems.map(item =>
           item.ref === ref ? { ...item, description: value } : item
         )
       );
+      
+      // Sync to Actual
+      const savedActual = localStorage.getItem('professionalActual');
+      if (savedActual) {
+        const actualItems = JSON.parse(savedActual);
+        const updatedActual = actualItems.map((item: ActualItem) => 
+          item.ref === ref ? { ...item, description: value } : item
+        );
+        localStorage.setItem('professionalActual', JSON.stringify(updatedActual));
+      }
     } else {
+      // Update Budget
       setContractorItems(prevItems =>
         prevItems.map(item =>
           item.ref === ref ? { ...item, description: value } : item
         )
       );
+      
+      // Sync to Actual
+      const savedActual = localStorage.getItem('contractorActual');
+      if (savedActual) {
+        const actualItems = JSON.parse(savedActual);
+        const updatedActual = actualItems.map((item: ActualItem) => 
+          item.ref === ref ? { ...item, description: value } : item
+        );
+        localStorage.setItem('contractorActual', JSON.stringify(updatedActual));
+      }
     }
+  };
+
+  const handleDescriptionBlur = () => {
+    setEditingDescription(null);
   };
 
   const handleAmountChange = (type: 'professional' | 'contractor', ref: string, value: string) => {
