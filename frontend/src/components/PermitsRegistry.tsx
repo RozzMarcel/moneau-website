@@ -83,75 +83,33 @@ function PermitsRegistry({ project }: PermitsRegistryProps) {
     setUploading(true);
     setError(null);
 
-    for (const file of acceptedFiles) {
-      // 1) must be signed in
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) { 
-        setError('Please sign in first');
-        setUploading(false);
-        return; 
-      }
+    try {
+      for (const file of acceptedFiles) {
+        // Upload to our local API
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('category', 'permits');
 
-      // 2) choose a path that matches your policy
-      const path = `slot-1/${Date.now()}_${file.name}`;
-
-      // 3) upload (no overwrite → upsert: false, so we don't need UPDATE policy)
-      const { data, error } = await supabase
-        .storage
-        .from('user-uploads') // bucket name
-        .upload(path, file, {
-          contentType: file.type || 'application/octet-stream',
-          upsert: false
+        const response = await fetch(`/api/projects/${project.id}/documents/upload`, {
+          method: 'POST',
+          body: formData,
         });
 
-      if (error) {
-        console.error('Upload failed', { bucket: 'user-uploads', path, error });
-        setError(error.message);
-        setUploading(false);
-        return;
+        if (!response.ok) {
+          throw new Error('Upload failed');
+        }
+
+        const data = await response.json();
+        console.log('Upload successful:', data);
       }
 
-      // 4) get a temporary link to view/download
-      const { data: signed, error: urlErr } = await supabase
-        .storage
-        .from('user-uploads')
-        .createSignedUrl(data.path, 60 * 60); // 1 hour
-
-      if (urlErr) {
-        console.warn('File saved but URL failed', urlErr);
-        setError('Uploaded (URL not created). Check Storage > user-uploads.');
-        setUploading(false);
-        return;
-      }
-
-      // 5) Save to document registry
-      const { error: registryError } = await supabase
-        .from('document_registry')
-        .insert({
-          project_id: project.id,
-          section: 'permits',
-          name: file.name,
-          type: file.type,
-          size: file.size,
-          storage_path: data.path,
-          uploaded_by: session.user?.email || 'unknown',
-          metadata: {
-            description: ''
-          }
-        });
-
-      if (registryError) {
-        console.error('Registry error:', registryError);
-        setError(`Registry error: ${registryError.message}`);
-        setUploading(false);
-        return;
-      }
-
-      console.log('Saved at:', data.path, '\nSigned URL:', signed?.signedUrl);
+      setUploading(false);
+      loadPermits();
+    } catch (err: any) {
+      console.error('Upload error:', err);
+      setError(err.message || 'Upload failed');
+      setUploading(false);
     }
-
-    setUploading(false);
-    loadPermits();
   }, [project.id]);
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
